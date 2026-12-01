@@ -69,7 +69,8 @@ export function SkillsSection() {
           </div>
           <p className="max-w-md text-sm leading-relaxed text-[#A7B0C3]">
             Technologies applied across backend services, desktop Qt tooling,
-            containerized infrastructure, and automated VFX production workflows.
+            n8n &amp; AI agent workflows, containerized infrastructure, and
+            automated VFX production pipelines.
           </p>
         </div>
 

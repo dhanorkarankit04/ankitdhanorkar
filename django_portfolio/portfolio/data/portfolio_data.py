@@ -22,25 +22,28 @@ PROFILE: dict[str, Any] = {
         "Python Software Developer",
         "Application Developer",
         "VFX Pipeline Developer",
-        "Workflow Automation Engineer",
+        "AI Agent & n8n Workflow Engineer",
     ],
     "hero_supporting_text": (
-        "I design and develop custom Python applications, Nuke automation tools, "
-        "automated file validation pipelines, and scalable workflow solutions "
-        "bridging software engineering and high-end visual effects production."
+        "I design and develop custom Python applications, n8n & AI agent "
+        "automation workflows, Nuke pipeline tools, and scalable workflow "
+        "solutions bridging software engineering, intelligent automation, and "
+        "visual effects production."
     ),
     "about_intro": (
         "Python developer and VFX Pipeline TD with 16+ years in VFX production, "
-        "specializing in pipeline automation, Nuke scripting, custom applications, "
-        "file validation, and workflow optimization."
+        "specializing in pipeline automation, n8n & AI agent workflow "
+        "orchestration, Nuke scripting, custom applications, file validation, "
+        "and workflow optimization."
     ),
     "about_philosophy": (
         "Developed internal tools for shot workflows, automated validation, "
-        "attendance tracking, and vendor/client budget management while bringing "
-        "hands-on production leadership as a former Paint Lead, Paint Supervisor, "
-        "and Prep Supervisor across major international film and television "
-        "productions. Currently serving as Pipeline TD at Bubble Creations Digital "
-        "Studios Pvt. Ltd., Pune while pursuing my Bachelor of Computer "
+        "attendance tracking, and vendor/client budget management—alongside "
+        "event-driven n8n and AI agent workflows—while bringing hands-on "
+        "production leadership as a former Paint Lead, Paint Supervisor, and "
+        "Prep Supervisor across major international film and television "
+        "productions. Currently serving as Pipeline TD at Bubble Creations "
+        "Digital Studios Pvt. Ltd., Pune while pursuing my Bachelor of Computer "
         "Applications (BCA, Semester 5) at Symbiosis International University."
     ),
     "current_organization": "Bubble Creations Digital Studios Pvt. Ltd., Pune",
@@ -53,10 +56,11 @@ PROFILE: dict[str, Any] = {
     "resume_filename": "Ankit_Dhanorkar_Resume.pdf",
     "career_summary": (
         "Python developer and VFX Pipeline TD with 16+ years in VFX production "
-        "(Apr 2010 – Present), experienced in pipeline automation, Nuke scripting, "
-        "Maya plugin maintenance, Thinkbox Deadline workflows, automated "
-        "shot/output validation, custom internal applications, and production "
-        "leadership across major international studio productions."
+        "(Apr 2010 – Present), experienced in pipeline automation, n8n & AI agent "
+        "workflows, Nuke scripting, Maya plugin maintenance, Thinkbox Deadline "
+        "workflows, automated shot/output validation, custom internal "
+        "applications, and production leadership across major international "
+        "studio productions."
     ),
     "email": "dhanorkarankit04@gmail.com",
     "phone": "+91-9987962561",
@@ -96,11 +100,12 @@ ABOUT_PILLARS: list[dict[str, str]] = [
     },
     {
         "index": "03",
-        "domain": "VFX Pipeline",
-        "title": "Server & Workflow Automation",
+        "domain": "Software Engineering",
+        "title": "n8n & AI Agent Workflow Automation",
         "description": (
-            "Automated server file transfers preserving directory trees and "
-            "permissions, eliminating repetitive manual production bottlenecks."
+            "Event-driven n8n orchestration, AI agent pipelines, webhook/API "
+            "routing, and automated server transfers eliminating repetitive "
+            "operational bottlenecks."
         ),
     },
     {
@@ -182,15 +187,15 @@ SKILL_CATEGORIES: list[dict[str, Any]] = [
     },
     {
         "id": "ai-automation",
-        "title": "Engineering & Automation",
+        "title": "AI Agents & n8n Automation",
         "accent": "lavender",
         "icon": "sparkles",
         "skills": [
-            "Application development",
-            "Workflow automation",
-            "Debugging & troubleshooting",
-            "Performance optimization",
-            "Foundational AI knowledge",
+            "n8n workflow orchestration",
+            "AI agent workflows & tool calling",
+            "Webhooks & REST API automation",
+            "Custom Python workflow automation",
+            "Debugging & performance optimization",
         ],
     },
 ]
@@ -198,6 +203,7 @@ SKILL_CATEGORIES: list[dict[str, Any]] = [
 PROJECT_FILTERS: list[str] = [
     "All",
     "VFX Pipeline",
+    "AI & Automation",
     "Desktop Software",
     "Business Software",
 ]
@@ -379,6 +385,53 @@ PROJECTS: list[dict[str, Any]] = [
         ],
         "results_status": (
             "Built to centralize internal vendor/client records and budget tracking."
+        ),
+        "github_url": None,
+    },
+    {
+        "slug": "n8n-ai-agent-workflows",
+        "title": "n8n & AI Agent Workflow Automation",
+        "category": "AI Agents / n8n Automation",
+        "filter_group": "AI & Automation",
+        "short_description": (
+            "Event-driven n8n automation pipelines combining AI agents, webhooks, "
+            "and Python services to orchestrate multi-step creative and business operations."
+        ),
+        "technologies": [
+            "n8n",
+            "AI Agents",
+            "Python",
+            "Webhooks & REST APIs",
+            "Workflow Orchestration",
+        ],
+        "image_static_path": "portfolio/images/project-ai-agent-workflow.jpg",
+        "image_alt": (
+            "Architectural visualization representing n8n node orchestration "
+            "and AI agent workflow automation"
+        ),
+        "problem_statement": (
+            "Routine operational and technical workflows frequently span "
+            "disconnected apps, notifications, spreadsheets, and backend scripts—"
+            "requiring repetitive manual triage and handoffs."
+        ),
+        "solution_overview": (
+            "Designed modular n8n workflows paired with AI agent reasoning nodes, "
+            "webhook triggers, structured prompts, and custom Python HTTP endpoints "
+            "to automate multi-step decisioning, data routing, and notifications."
+        ),
+        "my_contribution": (
+            "End-to-end n8n workflow architecture, AI agent prompt & tool-calling "
+            "orchestration, webhook/API integration, Python service glue, and "
+            "error-handling flows."
+        ),
+        "architecture_details": [
+            "Visual node-based n8n orchestration combining webhook triggers, conditional routing, and scheduled jobs.",
+            "AI agent nodes equipped with structured tool calls, memory context, and deterministic JSON output validation.",
+            "Custom Python/REST endpoints bridging external APIs, databases, and internal tools with retry-safe error paths.",
+        ],
+        "results_status": (
+            "Built to streamline recurring multi-tool automation and intelligent "
+            "task routing for creative production and business workflows."
         ),
         "github_url": None,
     },

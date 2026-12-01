@@ -13,6 +13,7 @@ interface ProjectsSectionProps {
 const FILTER_OPTIONS: ProjectFilterCategory[] = [
   'All',
   'VFX Pipeline',
+  'AI & Automation',
   'Desktop Software',
   'Business Software',
 ];
@@ -87,9 +88,10 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
               Selected Software &amp; Pipeline Engineering Work
             </h2>
             <p className="mt-4 text-base text-[#A7B0C3]">
-              Production tools, desktop Qt applications, and internal business
-              software engineered for reliability and clarity. Select any
-              project to inspect its architecture and engineering details.
+              Production tools, n8n &amp; AI agent workflows, desktop Qt
+              applications, and internal business software engineered for
+              reliability and clarity. Select any project to inspect its
+              architecture and engineering details.
             </p>
           </div>
 
@@ -122,13 +124,13 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
 
         {/* Project Cards Grid */}
         <div className="mt-14 grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-6">
-          {filteredProjects.map((project, idx) => {
+          {filteredProjects.map((project) => {
             const colSpanClass =
-              activeFilter === 'All'
-                ? idx < 2
+              filteredProjects.length >= 3
+                ? 'lg:col-span-2'
+                : filteredProjects.length === 2
                   ? 'lg:col-span-3'
-                  : 'lg:col-span-2'
-                : 'lg:col-span-3';
+                  : 'lg:col-span-4';
 
             const accentHover =
               project.accent === 'cyan'

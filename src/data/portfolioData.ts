@@ -54,6 +54,7 @@ export interface SkillCategory {
 export type ProjectFilterCategory =
   | 'All'
   | 'VFX Pipeline'
+  | 'AI & Automation'
   | 'Desktop Software'
   | 'Business Software';
 
@@ -66,7 +67,13 @@ export interface ProjectItem {
   technologies: string[];
   imageSrc: string;
   imageAlt: string;
-  visualVariant: 'vfx' | 'desktop' | 'validation' | 'attendance' | 'budget';
+  visualVariant:
+    | 'vfx'
+    | 'desktop'
+    | 'validation'
+    | 'attendance'
+    | 'budget'
+    | 'ai-workflow';
   accent: 'cyan' | 'blue' | 'mint' | 'lavender';
   problemStatement: string;
   solutionOverview: string;
@@ -111,14 +118,14 @@ export const PROFILE: ProfileData = {
     'Python Software Developer',
     'Application Developer',
     'VFX Pipeline Developer',
-    'Workflow Automation Engineer',
+    'AI Agent & n8n Workflow Engineer',
   ],
   heroSupportingText:
-    'I design and develop custom Python applications, Nuke automation tools, automated file validation pipelines, and scalable workflow solutions bridging software engineering and high-end visual effects production.',
+    'I design and develop custom Python applications, n8n & AI agent automation workflows, Nuke pipeline tools, and scalable workflow solutions bridging software engineering, intelligent automation, and visual effects production.',
   aboutIntro:
-    'Python developer and VFX Pipeline TD with 16+ years in VFX production, specializing in pipeline automation, Nuke scripting, custom applications, file validation, and workflow optimization.',
+    'Python developer and VFX Pipeline TD with 16+ years in VFX production, specializing in pipeline automation, n8n & AI agent workflow orchestration, Nuke scripting, custom applications, file validation, and workflow optimization.',
   aboutPhilosophy:
-    'Developed internal tools for shot workflows, automated validation, attendance tracking, and vendor/client budget management while bringing hands-on production leadership as a former Paint Lead, Paint Supervisor, and Prep Supervisor across major international film and television productions. Currently serving as Pipeline TD at Bubble Creations Digital Studios Pvt. Ltd., Pune while pursuing my Bachelor of Computer Applications (BCA, Semester 5) at Symbiosis International University.',
+    'Developed internal tools for shot workflows, automated validation, attendance tracking, and vendor/client budget management—alongside event-driven n8n and AI agent workflows—while bringing hands-on production leadership as a former Paint Lead, Paint Supervisor, and Prep Supervisor across major international film and television productions. Currently serving as Pipeline TD at Bubble Creations Digital Studios Pvt. Ltd., Pune while pursuing my Bachelor of Computer Applications (BCA, Semester 5) at Symbiosis International University.',
   currentOrganization: 'Bubble Creations Digital Studios Pvt. Ltd., Pune',
   portraitSrc: assetUrl('assets/aistudio/Confident_tech_presenter_in_office_a6ac70be.png'),
   portraitAlt:
@@ -128,7 +135,7 @@ export const PROFILE: ProfileData = {
   resumePdfUrl: assetUrl('assets/aistudio/Ankit_Dhanorkar_Resume_49121bb1.pdf'),
   resumeFileName: 'Ankit_Dhanorkar_Resume.pdf',
   careerSummary:
-    'Python developer and VFX Pipeline TD with 16+ years in VFX production (Apr 2010 – Present), experienced in pipeline automation, Nuke scripting, Maya plugin maintenance, Thinkbox Deadline workflows, automated shot/output validation, custom internal applications, and production leadership across major international studio productions.',
+    'Python developer and VFX Pipeline TD with 16+ years in VFX production (Apr 2010 – Present), experienced in pipeline automation, n8n & AI agent workflows, Nuke scripting, Maya plugin maintenance, Thinkbox Deadline workflows, automated shot/output validation, custom internal applications, and production leadership across major international studio productions.',
   email: 'dhanorkarankit04@gmail.com',
   phone: '+91-9987962561',
   linkedinUrl: 'https://www.linkedin.com/in/ankit-dhanorkar-5653b939',
@@ -159,10 +166,10 @@ export const ABOUT_PILLARS: CapabilityPillar[] = [
   {
     id: 'workflow-optimization',
     index: '03',
-    title: 'Server & Workflow Automation',
-    domain: 'VFX Pipeline',
+    title: 'n8n & AI Agent Workflow Automation',
+    domain: 'Software Engineering',
     description:
-      'Automated server file transfers preserving directory trees and permissions, eliminating repetitive manual production bottlenecks.',
+      'Event-driven n8n orchestration, AI agent pipelines, webhook/API routing, and automated server transfers eliminating repetitive operational bottlenecks.',
   },
   {
     id: 'business-software',
@@ -239,15 +246,15 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
   },
   {
     id: 'ai-automation',
-    title: 'Engineering & Automation',
+    title: 'AI Agents & n8n Automation',
     accent: 'lavender',
     iconName: 'sparkles',
     skills: [
-      'Application development',
-      'Workflow automation',
-      'Debugging & troubleshooting',
-      'Performance optimization',
-      'Foundational AI knowledge',
+      'n8n workflow orchestration',
+      'AI agent workflows & tool calling',
+      'Webhooks & REST API automation',
+      'Custom Python workflow automation',
+      'Debugging & performance optimization',
     ],
   },
 ];
@@ -386,6 +393,42 @@ export const PROJECTS: ProjectItem[] = [
     ],
     resultsStatus:
       'Built to centralize internal vendor/client records and structured budget tracking.',
+    githubUrl: null,
+  },
+  {
+    slug: 'n8n-ai-agent-workflows',
+    title: 'n8n & AI Agent Workflow Automation',
+    category: 'AI Agents / n8n Automation',
+    filterGroup: 'AI & Automation',
+    shortDescription:
+      'Event-driven n8n automation pipelines combining AI agents, webhooks, and Python services to orchestrate multi-step creative and business operations.',
+    technologies: [
+      'n8n',
+      'AI Agents',
+      'Python',
+      'Webhooks & REST APIs',
+      'Workflow Orchestration',
+    ],
+    imageSrc: assetUrl(
+      'src/assets/images/visual_ai_agent_workflow_1796105316678.jpg'
+    ),
+    imageAlt:
+      'Architectural visualization representing n8n node orchestration and AI agent workflow automation',
+    visualVariant: 'ai-workflow',
+    accent: 'lavender',
+    problemStatement:
+      'Routine operational and technical workflows frequently span disconnected apps, notifications, spreadsheets, and backend scripts—requiring repetitive manual triage and handoffs.',
+    solutionOverview:
+      'Designed modular n8n workflows paired with AI agent reasoning nodes, webhook triggers, structured prompts, and custom Python HTTP endpoints to automate multi-step decisioning, data routing, and operational notifications.',
+    myContribution:
+      'End-to-end n8n workflow architecture, AI agent prompt & tool-calling orchestration, webhook/API integration, Python service glue, and error-handling flows.',
+    architectureDetails: [
+      'Visual node-based n8n orchestration combining webhook triggers, conditional routing, and scheduled jobs.',
+      'AI agent nodes equipped with structured tool calls, memory context, and deterministic JSON output validation.',
+      'Custom Python/REST endpoints bridging external APIs, databases, and internal studio or business tools with retry-safe error paths.',
+    ],
+    resultsStatus:
+      'Built to streamline recurring multi-tool automation and intelligent task routing; customizable for both creative production and business workflows.',
     githubUrl: null,
   },
 ];
