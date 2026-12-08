@@ -7,17 +7,35 @@ import { ProjectsSection } from './components/ProjectsSection';
 import { ProjectDetailModal } from './components/ProjectDetailModal';
 import { ExperienceSection } from './components/ExperienceSection';
 import { EducationResumeSection } from './components/EducationResumeSection';
+import { CertificationsSection } from './components/CertificationsSection';
+import { CertificatePreviewModal } from './components/CertificatePreviewModal';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
-import { PROJECTS, type ProjectItem } from './data/portfolioData';
+import {
+  PROJECTS,
+  type CertificateItem,
+  type ProjectItem,
+} from './data/portfolioData';
+import { useTheme } from './hooks/useTheme';
 
-const SECTION_IDS = ['about', 'skills', 'projects', 'experience', 'resume', 'contact'];
+const SECTION_IDS = [
+  'certifications',
+  'about',
+  'skills',
+  'projects',
+  'experience',
+  'resume',
+  'contact',
+];
 
 export default function App() {
+  const { theme, toggleTheme } = useTheme();
   const [activeSection, setActiveSection] = useState<string>('');
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(
     null
   );
+  const [selectedCertificate, setSelectedCertificate] =
+    useState<CertificateItem | null>(null);
 
   // Support descriptive hash routes for project case studies (#project/<slug>)
   useEffect(() => {
@@ -99,19 +117,26 @@ export default function App() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-[#0B1020] text-[#F8FAFC]">
+    <div className="min-h-screen bg-canvas text-ink transition-colors duration-300">
       {/* Accessible Skip Link */}
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-[#A8E6E1] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[#0B1020]"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-accent-cyan focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-cta-ink"
       >
         Skip to main content
       </a>
 
-      <Navbar activeSection={activeSection} />
+      <Navbar
+        activeSection={activeSection}
+        theme={theme}
+        onToggleTheme={toggleTheme}
+      />
 
       <main id="main-content">
-        <HeroSection />
+        <HeroSection theme={theme} />
+        <CertificationsSection
+          onPreviewCertificate={setSelectedCertificate}
+        />
         <AboutSection />
         <SkillsSection />
         <ProjectsSection onSelectProject={handleSelectProject} />
@@ -126,6 +151,12 @@ export default function App() {
         project={selectedProject}
         onClose={handleCloseProject}
         onSelectProject={handleSelectProject}
+      />
+
+      <CertificatePreviewModal
+        certificate={selectedCertificate}
+        onClose={() => setSelectedCertificate(null)}
+        onSelectCertificate={setSelectedCertificate}
       />
     </div>
   );

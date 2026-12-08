@@ -12,6 +12,7 @@ from django.shortcuts import render
 from .data.portfolio_data import (
     ABOUT_PILLARS,
     BCA_COURSEWORK,
+    CERTIFICATES,
     EDUCATION,
     EXPERIENCE,
     PROFILE,
@@ -99,6 +100,7 @@ def home(request: HttpRequest) -> HttpResponse:
             "experience": EXPERIENCE,
             "education": EDUCATION,
             "bca_coursework": BCA_COURSEWORK,
+            "certificates": CERTIFICATES,
         }
     )
     return render(request, "portfolio/home.html", context)

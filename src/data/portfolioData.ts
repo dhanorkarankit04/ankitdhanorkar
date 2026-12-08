@@ -106,6 +106,19 @@ export interface CourseworkGroup {
   courses: string[];
 }
 
+export interface CertificateItem {
+  id: string;
+  title: string;
+  credentialType: string;
+  issuer: string;
+  issuedDate: string;
+  duration?: string;
+  accent: 'cyan' | 'lavender' | 'blue' | 'mint';
+  highlights: string[];
+  pdfUrl: string;
+  downloadFileName: string;
+}
+
 export const PROFILE: ProfileData = {
   name: 'Ankit Dhanorkar',
   fullName: 'Ankit Kishor Dhanorkar',
@@ -596,5 +609,76 @@ export const BCA_COURSEWORK: CourseworkGroup[] = [
       'Network Security Essentials',
       'Introduction to Cloud Computing',
     ],
+  },
+];
+
+export const CERTIFICATES: CertificateItem[] = [
+  {
+    id: 'symbiosis-generative-ai-architectures',
+    title:
+      'Generative AI Architectures and Prompt Engineering for Business Strategy & Decision-Making',
+    credentialType: 'Advanced Certification Course · Certificate of Completion',
+    issuer:
+      'Symbiosis School for Online and Digital Learning (SSODL), Symbiosis International (Deemed University)',
+    issuedDate: 'June 20, 2026',
+    duration: 'Online · Apr 24 – May 29, 2026',
+    accent: 'cyan',
+    highlights: [
+      'Generative AI system architectures and practical enterprise adoption patterns.',
+      'Structured prompt engineering techniques for analytical and strategic decision-making.',
+      'University-organized advanced certification accredited by Symbiosis International (Deemed University).',
+    ],
+    pdfUrl: assetUrl('assets/aistudio/Ankit_Kishor_Dhanorkar__946b519f.pdf'),
+    downloadFileName:
+      'Ankit_Dhanorkar_Symbiosis_Generative_AI_Certificate.pdf',
+  },
+  {
+    id: 'be10x-ai-product-content-specialist',
+    title: 'Certified AI Product & Content Creation Specialist',
+    credentialType: 'Certificate of Mastery · AI Career Accelerator Program',
+    issuer: 'be10X',
+    issuedDate: 'December 1, 2026',
+    accent: 'lavender',
+    highlights: [
+      'AI-Powered Website & Product Development workflows.',
+      'AI Content Creation and AI-Powered Visual Content Production.',
+      'Automated faceless YouTube & Instagram channel creation systems.',
+    ],
+    pdfUrl: assetUrl('assets/aistudio/Certificate__1__021df50e.pdf'),
+    downloadFileName:
+      'Ankit_Dhanorkar_Certified_AI_Product_Content_Specialist.pdf',
+  },
+  {
+    id: 'be10x-voice-ai-ads-specialist',
+    title: 'Certified Voice AI & Ads Specialist',
+    credentialType:
+      'Certificate of Mastery · Build Side Income Using AI Accelerator Program',
+    issuer: 'be10X',
+    issuedDate: 'December 1, 2026',
+    accent: 'blue',
+    highlights: [
+      'Develop smart, real-time AI voice agents for business communication and automation.',
+      'Create AI-powered marketing ads for business promotion and audience engagement.',
+      'Apply voice AI and generative AI technologies to enhance customer interactions and marketing workflows.',
+    ],
+    pdfUrl: assetUrl('assets/aistudio/Certificate__2__0e12b374.pdf'),
+    downloadFileName:
+      'Ankit_Dhanorkar_Certified_Voice_AI_Ads_Specialist.pdf',
+  },
+  {
+    id: 'be10x-ai-tools-claude-workshop',
+    title: 'AI Tools & Claude Workshop',
+    credentialType: 'Certificate of Completion · AI Tools Workshop',
+    issuer: 'be10X',
+    issuedDate: 'October 25, 2026',
+    accent: 'mint',
+    highlights: [
+      'AI-assisted coding and debugging acceleration workflows.',
+      'Rapid data analysis and structured insight extraction using AI tools.',
+      'Fast presentation generation and productivity automation with Claude and AI tools.',
+    ],
+    pdfUrl: assetUrl('assets/aistudio/Certificate__3__6c3abdd9.pdf'),
+    downloadFileName:
+      'Ankit_Dhanorkar_AI_Tools_Claude_Workshop_Certificate.pdf',
   },
 ];

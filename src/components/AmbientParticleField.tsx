@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import type { ThemeMode } from '../hooks/useTheme';
 
 interface Particle {
   x: number;
@@ -6,17 +7,32 @@ interface Particle {
   vx: number;
   vy: number;
   radius: number;
-  color: string;
+  colorIdx: number;
 }
 
-const PARTICLE_COLORS = [
-  '168, 230, 225',
-  '196, 181, 253',
-  '165, 201, 255',
-];
+const PARTICLE_PALETTES = {
+  dark: {
+    nodes: ['168, 230, 225', '196, 181, 253', '165, 201, 255'],
+    line: '168, 230, 225',
+    nodeAlpha: 0.55,
+    lineAlphaScale: 0.14,
+  },
+  light: {
+    nodes: ['15, 118, 110', '109, 40, 217', '29, 78, 216'],
+    line: '15, 118, 110',
+    nodeAlpha: 0.38,
+    lineAlphaScale: 0.11,
+  },
+} as const;
 
-export function AmbientParticleField() {
+interface AmbientParticleFieldProps {
+  theme: ThemeMode;
+}
+
+export function AmbientParticleField({ theme }: AmbientParticleFieldProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const themeRef = useRef<ThemeMode>(theme);
+  themeRef.current = theme;
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -43,18 +59,22 @@ export function AmbientParticleField() {
       canvas.height = Math.round(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      const count = Math.min(48, Math.max(20, Math.floor((width * height) / 26000)));
+      const count = Math.min(
+        48,
+        Math.max(20, Math.floor((width * height) / 26000))
+      );
       particles = Array.from({ length: count }, (_, idx) => ({
         x: Math.random() * width,
         y: Math.random() * height,
         vx: (Math.random() - 0.5) * 0.28,
         vy: (Math.random() - 0.5) * 0.28,
         radius: Math.random() * 1.4 + 0.7,
-        color: PARTICLE_COLORS[idx % PARTICLE_COLORS.length],
+        colorIdx: idx % 3,
       }));
     };
 
     const draw = () => {
+      const palette = PARTICLE_PALETTES[themeRef.current];
       ctx.clearRect(0, 0, width, height);
       const maxDist = 125;
 
@@ -77,7 +97,7 @@ export function AmbientParticleField() {
 
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(${p.color}, 0.55)`;
+        ctx.fillStyle = `rgba(${palette.nodes[p.colorIdx]}, ${palette.nodeAlpha})`;
         ctx.fill();
       }
 
@@ -87,11 +107,11 @@ export function AmbientParticleField() {
           const b = particles[j];
           const dist = Math.hypot(a.x - b.x, a.y - b.y);
           if (dist < maxDist) {
-            const alpha = (1 - dist / maxDist) * 0.14;
+            const alpha = (1 - dist / maxDist) * palette.lineAlphaScale;
             ctx.beginPath();
             ctx.moveTo(a.x, a.y);
             ctx.lineTo(b.x, b.y);
-            ctx.strokeStyle = `rgba(168, 230, 225, ${alpha})`;
+            ctx.strokeStyle = `rgba(${palette.line}, ${alpha})`;
             ctx.lineWidth = 0.6;
             ctx.stroke();
           }
@@ -131,7 +151,7 @@ export function AmbientParticleField() {
       window.removeEventListener('mousemove', onMove);
       window.removeEventListener('mouseleave', onLeave);
     };
-  }, []);
+  }, [theme]);
 
   return (
     <canvas

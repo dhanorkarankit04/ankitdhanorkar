@@ -51,18 +51,18 @@ export function ProjectDetailModal({
       role="dialog"
       aria-modal="true"
       aria-labelledby="project-modal-title"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#0B1020]/85 p-4 backdrop-blur-md sm:p-6"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#0B1020]/85 light:bg-slate-950/55 p-4 backdrop-blur-md sm:p-6"
       onClick={(event) => {
         if (event.target === event.currentTarget) {
           onClose();
         }
       }}
     >
-      <div className="relative flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-[#A5C9FF]/18 bg-[#111827] shadow-2xl">
+      <div className="relative flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-edge/18 bg-canvas-secondary light:bg-surface shadow-2xl">
         {/* Modal Header */}
-        <div className="flex items-center justify-between gap-4 border-b border-[#A5C9FF]/12 bg-[#0B1020]/70 px-6 py-4 sm:px-8">
+        <div className="flex items-center justify-between gap-4 border-b border-edge/12 bg-canvas/70 light:bg-canvas-secondary/80 px-6 py-4 sm:px-8">
           <div className="min-w-0">
-            <p className="font-mono text-xs text-[#A8E6E1] truncate">
+            <p className="font-mono text-xs text-accent-cyan truncate">
               {project.category} · /projects/{project.slug}/
             </p>
           </div>
@@ -71,7 +71,7 @@ export function ProjectDetailModal({
             type="button"
             onClick={onClose}
             aria-label="Close project case study"
-            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#A5C9FF]/20 bg-[#172033] text-[#F8FAFC] transition-colors hover:border-[#A8E6E1]/50 hover:text-[#A8E6E1]"
+            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-edge/20 bg-surface text-ink transition-colors hover:border-accent-cyan/50 hover:text-accent-cyan"
           >
             <X className="h-5 w-5" />
           </button>
@@ -83,20 +83,20 @@ export function ProjectDetailModal({
             <div className="lg:col-span-7">
               <h2
                 id="project-modal-title"
-                className="font-display text-3xl font-bold tracking-tight text-[#F8FAFC]"
+                className="font-display text-3xl font-bold tracking-tight text-ink"
               >
                 {project.title}
               </h2>
-              <p className="mt-4 text-base leading-relaxed text-[#A7B0C3]">
+              <p className="mt-4 text-base leading-relaxed text-ink-muted">
                 {project.shortDescription}
               </p>
-              <p className="mt-5 font-mono text-xs text-[#C4B5FD]">
+              <p className="mt-5 font-mono text-xs text-accent-lavender">
                 {project.technologies.join(' · ')}
               </p>
             </div>
 
             <div className="lg:col-span-5">
-              <div className="overflow-hidden rounded-xl border border-[#A5C9FF]/15 bg-[#0B1020]">
+              <div className="overflow-hidden rounded-xl border border-edge/15 bg-canvas">
                 <img
                   src={project.imageSrc}
                   alt={project.imageAlt}
@@ -106,7 +106,7 @@ export function ProjectDetailModal({
                   }`}
                 />
               </div>
-              <p className="mt-2 font-mono text-[11px] text-[#A7B0C3]/80">
+              <p className="mt-2 font-mono text-[11px] text-ink-muted/85">
                 Conceptual architectural visual — replace with approved project
                 screenshots when available.
               </p>
@@ -114,56 +114,56 @@ export function ProjectDetailModal({
           </div>
 
           {/* Case Study Structured Breakdown */}
-          <div className="mt-10 grid grid-cols-1 gap-8 border-t border-[#A5C9FF]/12 pt-8 md:grid-cols-2">
+          <div className="mt-10 grid grid-cols-1 gap-8 border-t border-edge/12 pt-8 md:grid-cols-2">
             <section>
-              <h3 className="font-mono text-xs text-[#A8E6E1]">
+              <h3 className="font-mono text-xs text-accent-cyan">
                 01. Problem Statement
               </h3>
-              <p className="mt-3 text-sm leading-relaxed text-[#A7B0C3]">
+              <p className="mt-3 text-sm leading-relaxed text-ink-muted">
                 {project.problemStatement}
               </p>
             </section>
 
             <section>
-              <h3 className="font-mono text-xs text-[#A5C9FF]">
+              <h3 className="font-mono text-xs text-accent-blue">
                 02. Solution Overview
               </h3>
-              <p className="mt-3 text-sm leading-relaxed text-[#A7B0C3]">
+              <p className="mt-3 text-sm leading-relaxed text-ink-muted">
                 {project.solutionOverview}
               </p>
             </section>
 
             <section>
-              <h3 className="font-mono text-xs text-[#C4B5FD]">
+              <h3 className="font-mono text-xs text-accent-lavender">
                 03. My Contribution
               </h3>
-              <p className="mt-3 text-sm leading-relaxed text-[#A7B0C3]">
+              <p className="mt-3 text-sm leading-relaxed text-ink-muted">
                 {project.myContribution}
               </p>
             </section>
 
             <section>
-              <h3 className="font-mono text-xs text-[#B8F2D8]">
+              <h3 className="font-mono text-xs text-accent-mint">
                 04. Verified Results
               </h3>
-              <p className="mt-3 text-sm leading-relaxed text-[#A7B0C3]">
+              <p className="mt-3 text-sm leading-relaxed text-ink-muted">
                 {project.resultsStatus}
               </p>
             </section>
           </div>
 
           {/* Architecture Details */}
-          <section className="mt-8 border-t border-[#A5C9FF]/12 pt-8">
-            <h3 className="font-mono text-xs text-[#A8E6E1]">
+          <section className="mt-8 border-t border-edge/12 pt-8">
+            <h3 className="font-mono text-xs text-accent-cyan">
               05. Architecture Details
             </h3>
             <ul className="mt-4 space-y-3">
               {project.architectureDetails.map((detail, index) => (
                 <li
                   key={detail}
-                  className="flex items-start gap-3 text-sm leading-relaxed text-[#F8FAFC]/90"
+                  className="flex items-start gap-3 text-sm leading-relaxed text-ink/90"
                 >
-                  <span className="mt-0.5 font-mono text-xs text-[#A5C9FF] tabular-nums">
+                  <span className="mt-0.5 font-mono text-xs text-accent-blue tabular-nums">
                     0{index + 1}
                   </span>
                   <span>{detail}</span>
@@ -173,20 +173,23 @@ export function ProjectDetailModal({
           </section>
 
           {/* Repository Availability */}
-          <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-[#A5C9FF]/12 pt-6">
+          <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-edge/12 pt-6">
             {project.githubUrl ? (
               <a
                 href={project.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[42px] items-center gap-2 rounded-lg bg-[#A8E6E1] px-4 py-2 text-xs font-semibold text-[#0B1020] transition-colors hover:bg-[#B8F2D8]"
+                className="inline-flex min-h-[42px] items-center gap-2 rounded-lg bg-accent-cyan px-4 py-2 text-xs font-semibold text-cta-ink transition-colors hover:bg-accent-mint light:hover:bg-accent-blue"
               >
                 <span>View GitHub Repository</span>
                 <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
               </a>
             ) : (
-              <div className="inline-flex items-center gap-2 text-xs font-mono text-[#A7B0C3]">
-                <Lock className="h-3.5 w-3.5 text-[#C4B5FD]" aria-hidden="true" />
+              <div className="inline-flex items-center gap-2 text-xs font-mono text-ink-muted">
+                <Lock
+                  className="h-3.5 w-3.5 text-accent-lavender"
+                  aria-hidden="true"
+                />
                 <span>
                   Repository: Private / Internal production software (link added
                   only when publicly available)
@@ -197,11 +200,11 @@ export function ProjectDetailModal({
         </div>
 
         {/* Footer Project Navigation */}
-        <div className="flex items-center justify-between gap-4 border-t border-[#A5C9FF]/12 bg-[#0B1020]/70 px-6 py-4 sm:px-8">
+        <div className="flex items-center justify-between gap-4 border-t border-edge/12 bg-canvas/70 light:bg-canvas-secondary/80 px-6 py-4 sm:px-8">
           <button
             type="button"
             onClick={() => onSelectProject(prevProject)}
-            className="inline-flex min-h-[40px] items-center gap-2 text-xs font-medium text-[#A7B0C3] transition-colors hover:text-[#F8FAFC]"
+            className="inline-flex min-h-[40px] items-center gap-2 text-xs font-medium text-ink-muted transition-colors hover:text-ink"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             <span className="truncate max-w-[140px] sm:max-w-none">
@@ -212,7 +215,7 @@ export function ProjectDetailModal({
           <button
             type="button"
             onClick={() => onSelectProject(nextProject)}
-            className="inline-flex min-h-[40px] items-center gap-2 text-xs font-medium text-[#A7B0C3] transition-colors hover:text-[#F8FAFC]"
+            className="inline-flex min-h-[40px] items-center gap-2 text-xs font-medium text-ink-muted transition-colors hover:text-ink"
           >
             <span className="truncate max-w-[140px] sm:max-w-none">
               {nextProject.title}

@@ -2,14 +2,20 @@ import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ArrowRight, Download, Linkedin } from 'lucide-react';
 import { PROFILE } from '../data/portfolioData';
+import type { ThemeMode } from '../hooks/useTheme';
 import { AmbientParticleField } from './AmbientParticleField';
 import { EngineeringNetworkCanvas } from './EngineeringNetworkCanvas';
 
-export function HeroSection() {
+interface HeroSectionProps {
+  theme: ThemeMode;
+}
+
+export function HeroSection({ theme }: HeroSectionProps) {
   const sectionRef = useRef<HTMLElement | null>(null);
   const [typedRole, setTypedRole] = useState(PROFILE.animatedRoles[0]);
   const [portraitError, setPortraitError] = useState(false);
   const [spotlight, setSpotlight] = useState({ x: 50, y: 38, active: false });
+  const isLight = theme === 'light';
 
   // Staggered GSAP entrance animation honoring prefers-reduced-motion
   useEffect(() => {
@@ -98,20 +104,20 @@ export function HeroSection() {
       {/* Layered architectural grid, ambient particle field, drifting pastel orbs & mouse spotlight */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-engineering-grid opacity-60"
+        className="pointer-events-none absolute inset-0 bg-engineering-grid opacity-60 light:opacity-80"
       />
-      <AmbientParticleField />
+      <AmbientParticleField theme={theme} />
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 ambient-mesh"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -left-36 top-1/4 h-96 w-96 rounded-full bg-[#A8E6E1]/12 blur-[120px] animate-orb-drift"
+        className="pointer-events-none absolute -left-36 top-1/4 h-96 w-96 rounded-full bg-accent-cyan/12 blur-[120px] animate-orb-drift"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-36 bottom-1/5 h-96 w-96 rounded-full bg-[#C4B5FD]/12 blur-[120px] animate-orb-drift"
+        className="pointer-events-none absolute -right-36 bottom-1/5 h-96 w-96 rounded-full bg-accent-lavender/12 blur-[120px] animate-orb-drift"
         style={{ animationDelay: '-5.5s' }}
       />
       <div
@@ -119,7 +125,9 @@ export function HeroSection() {
         className="pointer-events-none absolute inset-0 transition-opacity duration-500"
         style={{
           opacity: spotlight.active ? 1 : 0,
-          background: `radial-gradient(540px circle at ${spotlight.x}% ${spotlight.y}%, rgba(168, 230, 225, 0.07), transparent 65%)`,
+          background: isLight
+            ? `radial-gradient(540px circle at ${spotlight.x}% ${spotlight.y}%, rgba(15, 118, 110, 0.07), transparent 65%)`
+            : `radial-gradient(540px circle at ${spotlight.x}% ${spotlight.y}%, rgba(168, 230, 225, 0.07), transparent 65%)`,
         }}
       />
 
@@ -127,11 +135,11 @@ export function HeroSection() {
         <div className="grid grid-cols-1 items-stretch gap-12 lg:grid-cols-12 lg:gap-10">
           {/* Left Column: Editorial Hierarchy & Actions */}
           <div className="flex flex-col justify-center lg:col-span-7">
-            <p className="hero-reveal font-mono text-xs sm:text-sm tracking-wide text-[#A8E6E1]">
+            <p className="hero-reveal font-mono text-xs sm:text-sm tracking-wide text-accent-cyan">
               {PROFILE.positioning}
             </p>
 
-            <h1 className="hero-reveal mt-5 font-display text-4xl font-bold leading-[1.08] tracking-tight text-[#F8FAFC] sm:text-5xl lg:text-[3.5rem]">
+            <h1 className="hero-reveal mt-5 font-display text-4xl font-bold leading-[1.08] tracking-tight text-ink sm:text-5xl lg:text-[3.5rem]">
               Building Intelligent{' '}
               <span className="text-pastel-gradient">
                 Software &amp; Creative Technology.
@@ -139,21 +147,21 @@ export function HeroSection() {
             </h1>
 
             {/* Smooth Typewriter Role Subtitle */}
-            <div className="hero-reveal mt-6 flex h-8 flex-wrap items-center gap-x-2.5 text-lg sm:text-xl font-medium text-[#A7B0C3]">
+            <div className="hero-reveal mt-6 flex h-8 flex-wrap items-center gap-x-2.5 text-lg sm:text-xl font-medium text-ink-muted">
               <span>Focused on</span>
               <span
                 aria-live="polite"
-                className="inline-flex items-center font-display font-semibold text-[#C4B5FD]"
+                className="inline-flex items-center font-display font-semibold text-accent-lavender"
               >
                 <span>{typedRole}</span>
                 <span
                   aria-hidden="true"
-                  className="ml-1 inline-block h-5 w-[2px] bg-[#A8E6E1] animate-caret-blink"
+                  className="ml-1 inline-block h-5 w-[2px] bg-accent-cyan animate-caret-blink"
                 />
               </span>
             </div>
 
-            <p className="hero-reveal mt-6 max-w-2xl text-base leading-relaxed text-[#A7B0C3] sm:text-lg">
+            <p className="hero-reveal mt-6 max-w-2xl text-base leading-relaxed text-ink-muted sm:text-lg">
               {PROFILE.heroSupportingText}
             </p>
 
@@ -161,7 +169,7 @@ export function HeroSection() {
             <div className="hero-reveal mt-9 flex flex-wrap items-center gap-4">
               <a
                 href="#projects"
-                className="cta-primary-glow group inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold text-[#0B1020] whitespace-nowrap"
+                className="cta-primary-glow group inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold whitespace-nowrap"
               >
                 <span>Explore My Work</span>
                 <ArrowRight
@@ -173,9 +181,12 @@ export function HeroSection() {
               <a
                 href={PROFILE.resumePdfUrl}
                 download={PROFILE.resumeFileName}
-                className="glass-surface hover-glow-cyan inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-medium text-[#F8FAFC] whitespace-nowrap transition-all duration-200 hover:-translate-y-0.5 hover:border-[#A8E6E1]/40"
+                className="glass-surface hover-glow-cyan inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-medium text-ink whitespace-nowrap transition-all duration-200 hover:-translate-y-0.5 hover:border-accent-cyan/45"
               >
-                <Download className="h-4 w-4 text-[#A5C9FF]" aria-hidden="true" />
+                <Download
+                  className="h-4 w-4 text-accent-blue"
+                  aria-hidden="true"
+                />
                 <span>Download Resume</span>
               </a>
 
@@ -183,17 +194,20 @@ export function HeroSection() {
                 href={PROFILE.linkedinUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="glass-surface hover-glow-lavender inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-medium text-[#F8FAFC] whitespace-nowrap transition-all duration-200 hover:-translate-y-0.5 hover:border-[#C4B5FD]/40"
+                className="glass-surface hover-glow-lavender inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-medium text-ink whitespace-nowrap transition-all duration-200 hover:-translate-y-0.5 hover:border-accent-lavender/45"
               >
-                <Linkedin className="h-4 w-4 text-[#C4B5FD]" aria-hidden="true" />
+                <Linkedin
+                  className="h-4 w-4 text-accent-lavender"
+                  aria-hidden="true"
+                />
                 <span>Connect on LinkedIn</span>
               </a>
             </div>
 
             {/* Quiet unboxed contextual metadata strip */}
-            <div className="hero-reveal mt-10 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-[#A5C9FF]/12 pt-6 text-xs font-mono text-[#A7B0C3]">
+            <div className="hero-reveal mt-10 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-edge/12 pt-6 text-xs font-mono text-ink-muted">
               <span>{PROFILE.currentOrganization}</span>
-              <span aria-hidden="true" className="text-[#A5C9FF]/40">
+              <span aria-hidden="true" className="text-edge/40">
                 ·
               </span>
               <span>{PROFILE.location}</span>
@@ -202,10 +216,10 @@ export function HeroSection() {
 
           {/* Right Column: Engineering Node Network + Floating Luminous Portrait Vignette */}
           <div className="hero-reveal relative flex min-h-[380px] sm:min-h-[440px] lg:col-span-5 lg:min-h-[500px]">
-            <div className="relative flex w-full flex-col overflow-hidden rounded-2xl border border-[#A5C9FF]/16 bg-[#111827]/80 shadow-2xl shadow-[#0B1020]/60 backdrop-blur-md">
+            <div className="relative flex w-full flex-col overflow-hidden rounded-2xl border border-edge/16 bg-canvas-secondary/80 shadow-2xl shadow-[#0B1020]/60 light:bg-surface/90 light:shadow-xl light:shadow-slate-900/10 backdrop-blur-md">
               {/* Interactive Canvas Node Network */}
               <div className="absolute inset-0">
-                <EngineeringNetworkCanvas />
+                <EngineeringNetworkCanvas theme={theme} />
               </div>
 
               {/* Centered Minimalist Glass Portrait Anchor with soft pastel halo */}
@@ -213,9 +227,9 @@ export function HeroSection() {
                 <div className="relative animate-slow-float">
                   <div
                     aria-hidden="true"
-                    className="absolute -inset-4 rounded-3xl bg-gradient-to-br from-[#A8E6E1]/22 via-[#C4B5FD]/18 to-[#A5C9FF]/22 blur-2xl"
+                    className="absolute -inset-4 rounded-3xl bg-gradient-to-br from-accent-cyan/22 via-accent-lavender/18 to-accent-blue/22 blur-2xl"
                   />
-                  <div className="relative pastel-frame rounded-2xl p-[1.5px] shadow-2xl shadow-[#0B1020]/70">
+                  <div className="relative pastel-frame rounded-2xl p-[1.5px] shadow-2xl shadow-[#0B1020]/70 light:shadow-xl light:shadow-slate-900/15">
                     <div className="relative h-48 w-60 sm:h-52 sm:w-64 overflow-hidden rounded-[14.5px] bg-[#0B1020]">
                       {!portraitError ? (
                         <img
@@ -235,6 +249,7 @@ export function HeroSection() {
                           </span>
                         </div>
                       )}
+                      {/* Always-dark photo caption scrim for guaranteed legibility over portrait */}
                       <div
                         aria-hidden="true"
                         className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#0B1020]/92 via-[#0B1020]/45 to-transparent"
@@ -253,9 +268,9 @@ export function HeroSection() {
               </div>
 
               {/* Subtle bottom architectural caption */}
-              <div className="relative z-10 flex items-center justify-between border-t border-[#A5C9FF]/10 bg-[#0B1020]/75 px-5 py-3 text-[11px] font-mono text-[#A7B0C3] backdrop-blur-sm">
+              <div className="relative z-10 flex items-center justify-between border-t border-edge/10 bg-canvas/75 px-5 py-3 text-[11px] font-mono text-ink-muted backdrop-blur-sm">
                 <span>Interactive Workflow Graph</span>
-                <span>Python · PyQt · Nuke · Django</span>
+                <span>Python · PyQt · Nuke · n8n</span>
               </div>
             </div>
           </div>

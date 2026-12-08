@@ -4,41 +4,41 @@ export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-[#A5C9FF]/10 bg-[#0B1020] py-10">
+    <footer className="border-t border-edge/10 bg-canvas py-10">
       <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-6 sm:flex-row sm:items-center lg:px-8">
         <div>
-          <p className="font-display text-sm font-semibold text-[#F8FAFC]">
+          <p className="font-display text-sm font-semibold text-ink">
             {PROFILE.fullName}
           </p>
-          <p className="mt-1 text-xs text-[#A7B0C3]">
+          <p className="mt-1 text-xs text-ink-muted">
             © {year} {PROFILE.fullName} · {PROFILE.location}
           </p>
         </div>
 
         <nav
           aria-label="Footer links"
-          className="flex flex-wrap items-center gap-6 text-xs font-medium text-[#A7B0C3]"
+          className="flex flex-wrap items-center gap-6 text-xs font-medium text-ink-muted"
         >
-          <a href="#about" className="transition-colors hover:text-[#F8FAFC]">
+          <a href="#certifications" className="transition-colors hover:text-ink">
+            Certifications
+          </a>
+          <a href="#about" className="transition-colors hover:text-ink">
             About
           </a>
-          <a href="#skills" className="transition-colors hover:text-[#F8FAFC]">
+          <a href="#skills" className="transition-colors hover:text-ink">
             Skills
           </a>
-          <a href="#projects" className="transition-colors hover:text-[#F8FAFC]">
+          <a href="#projects" className="transition-colors hover:text-ink">
             Projects
           </a>
-          <a
-            href="#experience"
-            className="transition-colors hover:text-[#F8FAFC]"
-          >
+          <a href="#experience" className="transition-colors hover:text-ink">
             Experience
           </a>
           <a
             href={PROFILE.linkedinUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="transition-colors hover:text-[#A8E6E1]"
+            className="transition-colors hover:text-accent-cyan"
           >
             LinkedIn
           </a>
@@ -47,7 +47,7 @@ export function Footer() {
               href={PROFILE.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="transition-colors hover:text-[#C4B5FD]"
+              className="transition-colors hover:text-accent-lavender"
             >
               GitHub
             </a>

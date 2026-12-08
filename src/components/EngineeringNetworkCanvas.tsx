@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import type { ThemeMode } from '../hooks/useTheme';
 
 interface NodePoint {
   x: number;
@@ -8,7 +9,7 @@ interface NodePoint {
   vx: number;
   vy: number;
   radius: number;
-  color: string;
+  colorKey: 'cyan' | 'blue' | 'lavender' | 'mint';
   label?: string;
 }
 
@@ -17,28 +18,28 @@ interface DataPulse {
   toIdx: number;
   progress: number;
   speed: number;
-  color: string;
+  colorKey: 'cyan' | 'blue' | 'lavender' | 'mint';
 }
 
 const NODE_SPECS: Array<{
   rx: number;
   ry: number;
   radius: number;
-  color: string;
+  colorKey: 'cyan' | 'blue' | 'lavender' | 'mint';
   label?: string;
 }> = [
-  { rx: 0.14, ry: 0.18, radius: 5, color: '#A8E6E1', label: 'Python Core' },
-  { rx: 0.48, ry: 0.12, radius: 4.5, color: '#A5C9FF', label: 'Django API' },
-  { rx: 0.84, ry: 0.2, radius: 5, color: '#C4B5FD', label: 'Nuke API' },
-  { rx: 0.24, ry: 0.44, radius: 4, color: '#B8F2D8', label: 'PyQt / Qt' },
-  { rx: 0.78, ry: 0.48, radius: 5.5, color: '#A8E6E1', label: 'OpenEXR' },
-  { rx: 0.16, ry: 0.76, radius: 4.5, color: '#C4B5FD', label: 'Docker' },
-  { rx: 0.52, ry: 0.84, radius: 5, color: '#B8F2D8', label: 'Validation' },
-  { rx: 0.84, ry: 0.78, radius: 4.5, color: '#A5C9FF', label: 'Automation' },
-  { rx: 0.36, ry: 0.28, radius: 3, color: '#A5C9FF' },
-  { rx: 0.64, ry: 0.3, radius: 3, color: '#C4B5FD' },
-  { rx: 0.34, ry: 0.66, radius: 3, color: '#A8E6E1' },
-  { rx: 0.68, ry: 0.66, radius: 3, color: '#B8F2D8' },
+  { rx: 0.14, ry: 0.18, radius: 5, colorKey: 'cyan', label: 'Python Core' },
+  { rx: 0.48, ry: 0.12, radius: 4.5, colorKey: 'blue', label: 'Django API' },
+  { rx: 0.84, ry: 0.2, radius: 5, colorKey: 'lavender', label: 'Nuke API' },
+  { rx: 0.24, ry: 0.44, radius: 4, colorKey: 'mint', label: 'PyQt / Qt' },
+  { rx: 0.78, ry: 0.48, radius: 5.5, colorKey: 'cyan', label: 'n8n / AI' },
+  { rx: 0.16, ry: 0.76, radius: 4.5, colorKey: 'lavender', label: 'Docker' },
+  { rx: 0.52, ry: 0.84, radius: 5, colorKey: 'mint', label: 'Validation' },
+  { rx: 0.84, ry: 0.78, radius: 4.5, colorKey: 'blue', label: 'Automation' },
+  { rx: 0.36, ry: 0.28, radius: 3, colorKey: 'blue' },
+  { rx: 0.64, ry: 0.3, radius: 3, colorKey: 'lavender' },
+  { rx: 0.34, ry: 0.66, radius: 3, colorKey: 'cyan' },
+  { rx: 0.68, ry: 0.66, radius: 3, colorKey: 'mint' },
 ];
 
 const EDGES: Array<[number, number]> = [
@@ -66,13 +67,53 @@ const EDGES: Array<[number, number]> = [
   [10, 11],
 ];
 
-export function EngineeringNetworkCanvas() {
+const PALETTES = {
+  dark: {
+    colors: {
+      cyan: '#A8E6E1',
+      lavender: '#C4B5FD',
+      blue: '#A5C9FF',
+      mint: '#B8F2D8',
+    },
+    grid: 'rgba(165, 201, 255, 0.05)',
+    edgeStart: 'rgba(168, 230, 225, 0.22)',
+    edgeEnd: 'rgba(196, 181, 253, 0.22)',
+    pulseCore: '#F8FAFC',
+    haloFade: 'rgba(11, 16, 32, 0)',
+    label: 'rgba(248, 250, 252, 0.78)',
+  },
+  light: {
+    colors: {
+      cyan: '#0F766E',
+      lavender: '#6D28D9',
+      blue: '#1D4ED8',
+      mint: '#047857',
+    },
+    grid: 'rgba(15, 23, 42, 0.055)',
+    edgeStart: 'rgba(15, 118, 110, 0.24)',
+    edgeEnd: 'rgba(109, 40, 217, 0.24)',
+    pulseCore: '#0F172A',
+    haloFade: 'rgba(247, 249, 252, 0)',
+    label: 'rgba(15, 23, 42, 0.78)',
+  },
+} as const;
+
+interface EngineeringNetworkCanvasProps {
+  theme: ThemeMode;
+}
+
+export function EngineeringNetworkCanvas({
+  theme,
+}: EngineeringNetworkCanvasProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const themeRef = useRef<ThemeMode>(theme);
   const pointerRef = useRef<{ x: number; y: number; active: boolean }>({
     x: 0.5,
     y: 0.5,
     active: false,
   });
+
+  themeRef.current = theme;
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -111,26 +152,32 @@ export function EngineeringNetworkCanvas() {
           vx: ((idx % 3) - 1) * 0.14 + 0.08,
           vy: (((idx + 1) % 3) - 1) * 0.14 - 0.06,
           radius: spec.radius,
-          color: spec.color,
+          colorKey: spec.colorKey,
           label: spec.label,
         };
       });
 
-      const pulseColors = ['#A8E6E1', '#C4B5FD', '#A5C9FF', '#B8F2D8'];
+      const pulseColorKeys: Array<'cyan' | 'lavender' | 'blue' | 'mint'> = [
+        'cyan',
+        'lavender',
+        'blue',
+        'mint',
+      ];
       pulses = EDGES.slice(0, 10).map((edge, idx) => ({
         fromIdx: edge[0],
         toIdx: edge[1],
         progress: (idx * 0.17) % 1,
         speed: 0.0028 + (idx % 4) * 0.0007,
-        color: pulseColors[idx % pulseColors.length],
+        colorKey: pulseColorKeys[idx % pulseColorKeys.length],
       }));
     };
 
     const drawFrame = (time: number) => {
+      const palette = PALETTES[themeRef.current];
       ctx.clearRect(0, 0, width, height);
 
       // Subtle architectural coordinate grid
-      ctx.strokeStyle = 'rgba(165, 201, 255, 0.05)';
+      ctx.strokeStyle = palette.grid;
       ctx.lineWidth = 1;
       const step = 48;
       ctx.beginPath();
@@ -181,8 +228,8 @@ export function EngineeringNetworkCanvas() {
         const b = nodes[bIdx];
         if (!a || !b) return;
         const grad = ctx.createLinearGradient(a.x, a.y, b.x, b.y);
-        grad.addColorStop(0, 'rgba(168, 230, 225, 0.22)');
-        grad.addColorStop(1, 'rgba(196, 181, 253, 0.22)');
+        grad.addColorStop(0, palette.edgeStart);
+        grad.addColorStop(1, palette.edgeEnd);
         ctx.strokeStyle = grad;
         ctx.lineWidth = 1.1;
         ctx.beginPath();
@@ -209,16 +256,17 @@ export function EngineeringNetworkCanvas() {
 
           const x = a.x + (b.x - a.x) * pulse.progress;
           const y = a.y + (b.y - a.y) * pulse.progress;
+          const pulseColor = palette.colors[pulse.colorKey];
 
           const glow = ctx.createRadialGradient(x, y, 0, x, y, 10);
-          glow.addColorStop(0, pulse.color);
-          glow.addColorStop(1, 'rgba(11, 16, 32, 0)');
+          glow.addColorStop(0, pulseColor);
+          glow.addColorStop(1, palette.haloFade);
           ctx.fillStyle = glow;
           ctx.beginPath();
           ctx.arc(x, y, 10, 0, Math.PI * 2);
           ctx.fill();
 
-          ctx.fillStyle = '#F8FAFC';
+          ctx.fillStyle = palette.pulseCore;
           ctx.beginPath();
           ctx.arc(x, y, 2.2, 0, Math.PI * 2);
           ctx.fill();
@@ -230,6 +278,7 @@ export function EngineeringNetworkCanvas() {
       ctx.textBaseline = 'middle';
 
       nodes.forEach((node) => {
+        const nodeColor = palette.colors[node.colorKey];
         const halo = ctx.createRadialGradient(
           node.x,
           node.y,
@@ -238,14 +287,14 @@ export function EngineeringNetworkCanvas() {
           node.y,
           node.radius * 3.8
         );
-        halo.addColorStop(0, `${node.color}55`);
-        halo.addColorStop(1, 'rgba(11, 16, 32, 0)');
+        halo.addColorStop(0, `${nodeColor}44`);
+        halo.addColorStop(1, palette.haloFade);
         ctx.fillStyle = halo;
         ctx.beginPath();
         ctx.arc(node.x, node.y, node.radius * 3.8, 0, Math.PI * 2);
         ctx.fill();
 
-        ctx.fillStyle = node.color;
+        ctx.fillStyle = nodeColor;
         ctx.beginPath();
         ctx.arc(node.x, node.y, node.radius, 0, Math.PI * 2);
         ctx.fill();
@@ -253,7 +302,7 @@ export function EngineeringNetworkCanvas() {
         if (node.label) {
           const offsetX = node.x > width * 0.65 ? -10 : 12;
           ctx.textAlign = node.x > width * 0.65 ? 'right' : 'left';
-          ctx.fillStyle = 'rgba(248, 250, 252, 0.78)';
+          ctx.fillStyle = palette.label;
           ctx.fillText(node.label, node.x + offsetX, node.y);
         }
       });
@@ -298,7 +347,7 @@ export function EngineeringNetworkCanvas() {
       canvas.removeEventListener('pointermove', handlePointerMove);
       canvas.removeEventListener('pointerleave', handlePointerLeave);
     };
-  }, []);
+  }, [theme]);
 
   return (
     <canvas

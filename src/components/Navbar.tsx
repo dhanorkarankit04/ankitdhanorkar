@@ -1,12 +1,16 @@
 import { useEffect, useState } from 'react';
-import { Menu, X } from 'lucide-react';
+import { Menu, Moon, Sun, X } from 'lucide-react';
 import { PROFILE } from '../data/portfolioData';
+import type { ThemeMode } from '../hooks/useTheme';
 
 interface NavbarProps {
   activeSection: string;
+  theme: ThemeMode;
+  onToggleTheme: () => void;
 }
 
 const NAV_LINKS = [
+  { href: '#certifications', id: 'certifications', label: 'Certifications' },
   { href: '#about', id: 'about', label: 'About' },
   { href: '#skills', id: 'skills', label: 'Skills' },
   { href: '#projects', id: 'projects', label: 'Projects' },
@@ -14,10 +18,11 @@ const NAV_LINKS = [
   { href: '#contact', id: 'contact', label: 'Contact' },
 ];
 
-export function Navbar({ activeSection }: NavbarProps) {
+export function Navbar({ activeSection, theme, onToggleTheme }: NavbarProps) {
   const [scrollProgress, setScrollProgress] = useState(0);
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const isLight = theme === 'light';
 
   useEffect(() => {
     const handleScroll = () => {
@@ -55,7 +60,7 @@ export function Navbar({ activeSection }: NavbarProps) {
     <header
       className={`fixed top-0 inset-x-0 z-40 transition-colors duration-200 ${
         scrolled
-          ? 'bg-[#0B1020]/88 backdrop-blur-md border-b border-[#A5C9FF]/12'
+          ? 'bg-canvas/88 backdrop-blur-md border-b border-edge/12 light:shadow-xs'
           : 'bg-transparent border-b border-transparent'
       }`}
     >
@@ -65,7 +70,7 @@ export function Navbar({ activeSection }: NavbarProps) {
         className="h-[2px] w-full bg-transparent overflow-hidden"
       >
         <div
-          className="h-full origin-left bg-gradient-to-r from-[#A8E6E1] via-[#A5C9FF] to-[#C4B5FD]"
+          className="h-full origin-left bg-gradient-to-r from-accent-cyan via-accent-blue to-accent-lavender"
           style={{ transform: `scaleX(${scrollProgress})` }}
         />
       </div>
@@ -75,7 +80,7 @@ export function Navbar({ activeSection }: NavbarProps) {
         {/* Zone 1: Single-line Brand Wordmark */}
         <a
           href="#top"
-          className="font-display text-lg font-semibold tracking-tight text-[#F8FAFC] whitespace-nowrap shrink-0 transition-opacity hover:opacity-90"
+          className="font-display text-lg font-semibold tracking-tight text-ink whitespace-nowrap shrink-0 transition-opacity hover:opacity-90"
         >
           {PROFILE.name}
         </a>
@@ -83,7 +88,7 @@ export function Navbar({ activeSection }: NavbarProps) {
         {/* Zone 2: 5 Concise Single-Line Navigation Links */}
         <nav
           aria-label="Primary navigation"
-          className="hidden md:flex items-center gap-7"
+          className="hidden md:flex items-center gap-6"
         >
           {NAV_LINKS.map((link) => (
             <a
@@ -92,8 +97,8 @@ export function Navbar({ activeSection }: NavbarProps) {
               data-active={activeSection === link.id}
               className={`nav-link-underline text-sm font-medium whitespace-nowrap shrink-0 transition-colors duration-200 ${
                 activeSection === link.id
-                  ? 'text-[#F8FAFC]'
-                  : 'text-[#A7B0C3] hover:text-[#F8FAFC]'
+                  ? 'text-ink'
+                  : 'text-ink-muted hover:text-ink'
               }`}
             >
               {link.label}
@@ -101,11 +106,28 @@ export function Navbar({ activeSection }: NavbarProps) {
           ))}
         </nav>
 
-        {/* Zone 3: 1 Primary CTA Action (+ Mobile Drawer Toggle on small viewports) */}
-        <div className="flex items-center gap-3 shrink-0">
+        {/* Zone 3: Theme Toggle + Primary CTA Action (+ Mobile Drawer Toggle) */}
+        <div className="flex items-center gap-2.5 shrink-0">
+          <button
+            type="button"
+            onClick={onToggleTheme}
+            aria-label={
+              isLight ? 'Switch to dark mode' : 'Switch to light mode'
+            }
+            aria-pressed={isLight}
+            title={isLight ? 'Switch to dark mode' : 'Switch to light mode'}
+            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-edge/18 bg-surface/80 text-ink transition-all duration-200 hover:border-accent-cyan/50 hover:text-accent-cyan light:shadow-xs"
+          >
+            {isLight ? (
+              <Moon className="h-4 w-4" aria-hidden="true" />
+            ) : (
+              <Sun className="h-4 w-4" aria-hidden="true" />
+            )}
+          </button>
+
           <a
             href="#resume"
-            className="hidden md:inline-flex items-center justify-center rounded-lg bg-[#A8E6E1] px-4 py-2 text-xs font-semibold text-[#0B1020] whitespace-nowrap shrink-0 transition-transform duration-200 hover:-translate-y-0.5 hover:bg-[#B8F2D8]"
+            className="hidden md:inline-flex items-center justify-center rounded-lg bg-accent-cyan px-4 py-2 text-xs font-semibold text-cta-ink whitespace-nowrap shrink-0 transition-all duration-200 hover:-translate-y-0.5 hover:bg-accent-mint light:hover:bg-accent-blue"
           >
             Resume
           </a>
@@ -115,10 +137,16 @@ export function Navbar({ activeSection }: NavbarProps) {
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             aria-expanded={mobileMenuOpen}
             aria-controls="mobile-navigation-drawer"
-            aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-[#A5C9FF]/20 bg-[#172033]/80 text-[#F8FAFC] md:hidden"
+            aria-label={
+              mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'
+            }
+            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-edge/20 bg-surface/80 text-ink md:hidden"
           >
-            {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            {mobileMenuOpen ? (
+              <X className="h-5 w-5" />
+            ) : (
+              <Menu className="h-5 w-5" />
+            )}
           </button>
         </div>
       </div>
@@ -127,8 +155,10 @@ export function Navbar({ activeSection }: NavbarProps) {
       <div
         id="mobile-navigation-drawer"
         aria-hidden={!mobileMenuOpen}
-        className={`md:hidden overflow-hidden border-b border-[#A5C9FF]/15 bg-[#0B1020]/96 backdrop-blur-xl transition-all duration-200 ${
-          mobileMenuOpen ? 'max-h-[420px] opacity-100' : 'max-h-0 opacity-0 pointer-events-none'
+        className={`md:hidden overflow-hidden border-b border-edge/15 bg-canvas/96 backdrop-blur-xl transition-all duration-200 ${
+          mobileMenuOpen
+            ? 'max-h-[460px] opacity-100'
+            : 'max-h-0 opacity-0 pointer-events-none'
         }`}
       >
         <nav
@@ -143,19 +173,19 @@ export function Navbar({ activeSection }: NavbarProps) {
               tabIndex={mobileMenuOpen ? 0 : -1}
               className={`flex min-h-[44px] items-center rounded-lg px-3 text-base font-medium transition-colors ${
                 activeSection === link.id
-                  ? 'bg-[#172033] text-[#A8E6E1]'
-                  : 'text-[#A7B0C3] hover:bg-[#172033]/60 hover:text-[#F8FAFC]'
+                  ? 'bg-surface text-accent-cyan'
+                  : 'text-ink-muted hover:bg-surface/60 hover:text-ink'
               }`}
             >
               {link.label}
             </a>
           ))}
-          <div className="mt-3 pt-3 border-t border-[#A5C9FF]/12">
+          <div className="mt-3 pt-3 border-t border-edge/12">
             <a
               href="#resume"
               onClick={() => setMobileMenuOpen(false)}
               tabIndex={mobileMenuOpen ? 0 : -1}
-              className="flex min-h-[44px] w-full items-center justify-center rounded-lg bg-[#A8E6E1] px-4 py-2.5 text-sm font-semibold text-[#0B1020]"
+              className="flex min-h-[44px] w-full items-center justify-center rounded-lg bg-accent-cyan px-4 py-2.5 text-sm font-semibold text-cta-ink"
             >
               View Resume &amp; Summary
             </a>

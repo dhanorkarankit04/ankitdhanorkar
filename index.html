@@ -4,6 +4,21 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#0B1020" />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('portfolio-theme');
+          var mode = saved === 'light' ? 'light' : 'dark';
+          var root = document.documentElement;
+          root.classList.remove('dark', 'light');
+          root.classList.add(mode);
+          root.dataset.theme = mode;
+          root.style.colorScheme = mode;
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.content = mode === 'light' ? '#F7F9FC' : '#0B1020';
+        } catch (e) {}
+      })();
+    </script>
     <title>Ankit Dhanorkar — Software Developer, Python &amp; VFX Pipeline Engineer</title>
     <meta
       name="description"
@@ -112,7 +127,7 @@
       }
     </script>
   </head>
-  <body class="bg-[#0B1020] text-[#F8FAFC] antialiased selection:bg-[#A8E6E1]/25 selection:text-[#F8FAFC]">
+  <body class="bg-canvas text-ink antialiased transition-colors duration-300 selection:bg-accent-cyan/25 selection:text-ink">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

@@ -21,16 +21,15 @@ const FILTER_OPTIONS: ProjectFilterCategory[] = [
 function ProjectCardVisual({ project }: { project: ProjectItem }) {
   const [failed, setFailed] = useState(false);
 
-  // Subtle distinct tint scrim for projects sharing a base visual asset
   const variantTint =
     project.visualVariant === 'attendance'
-      ? 'from-[#0B1020]/85 via-[#C4B5FD]/10 to-transparent'
+      ? 'from-[#0B1020]/85 via-[#C4B5FD]/10 to-transparent light:from-surface/35 light:via-transparent'
       : project.visualVariant === 'budget'
-        ? 'from-[#0B1020]/85 via-[#A5C9FF]/12 to-transparent'
-        : 'from-[#0B1020]/80 via-[#0B1020]/20 to-transparent';
+        ? 'from-[#0B1020]/85 via-[#A5C9FF]/12 to-transparent light:from-surface/35 light:via-transparent'
+        : 'from-[#0B1020]/80 via-[#0B1020]/20 to-transparent light:from-surface/30 light:via-transparent';
 
   return (
-    <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#111827]">
+    <div className="relative aspect-[16/10] w-full overflow-hidden bg-canvas-secondary">
       {!failed ? (
         <img
           src={project.imageSrc}
@@ -43,11 +42,11 @@ function ProjectCardVisual({ project }: { project: ProjectItem }) {
           }`}
         />
       ) : (
-        <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-[#172033] via-[#111827] to-[#0B1020] p-6 text-center">
-          <span className="font-mono text-xs text-[#A8E6E1]">
+        <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-surface via-canvas-secondary to-canvas p-6 text-center">
+          <span className="font-mono text-xs text-accent-cyan">
             {project.category}
           </span>
-          <span className="mt-2 font-display text-lg font-semibold text-[#F8FAFC]">
+          <span className="mt-2 font-display text-lg font-semibold text-ink">
             {project.title}
           </span>
         </div>
@@ -73,21 +72,21 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
     <section
       id="projects"
       aria-labelledby="projects-heading"
-      className="relative border-t border-[#A5C9FF]/10 bg-[#111827]/45 py-24 lg:py-32"
+      className="relative border-t border-edge/10 py-24 lg:py-32"
     >
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
         <div className="scroll-reveal flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
-            <p className="font-mono text-xs tracking-wide text-[#A8E6E1]">
-              03. Featured Projects
+            <p className="font-mono text-xs tracking-wide text-accent-cyan">
+              04. Featured Projects
             </p>
             <h2
               id="projects-heading"
-              className="mt-3 font-display text-3xl font-bold tracking-tight text-[#F8FAFC] sm:text-4xl"
+              className="mt-3 font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl"
             >
               Selected Software &amp; Pipeline Engineering Work
             </h2>
-            <p className="mt-4 text-base text-[#A7B0C3]">
+            <p className="mt-4 text-base text-ink-muted">
               Production tools, n8n &amp; AI agent workflows, desktop Qt
               applications, and internal business software engineered for
               reliability and clarity. Select any project to inspect its
@@ -99,7 +98,7 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
           <div
             role="group"
             aria-label="Filter projects by category"
-            className="flex flex-wrap items-center gap-1.5 rounded-xl border border-[#A5C9FF]/14 bg-[#0B1020]/75 p-1.5"
+            className="flex flex-wrap items-center gap-1.5 rounded-xl border border-edge/14 bg-canvas/75 light:bg-surface p-1.5 light:shadow-xs"
           >
             {FILTER_OPTIONS.map((filter) => {
               const isSelected = activeFilter === filter;
@@ -111,8 +110,8 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
                   onClick={() => setActiveFilter(filter)}
                   className={`min-h-[38px] rounded-lg px-3.5 py-2 text-xs font-medium whitespace-nowrap transition-all duration-200 ${
                     isSelected
-                      ? 'bg-gradient-to-r from-[#A8E6E1] to-[#A5C9FF] text-[#0B1020] font-semibold shadow-sm'
-                      : 'text-[#A7B0C3] hover:bg-[#172033] hover:text-[#F8FAFC]'
+                      ? 'bg-gradient-to-r from-accent-cyan to-accent-blue text-cta-ink font-semibold shadow-sm'
+                      : 'text-ink-muted hover:bg-surface light:hover:bg-canvas-secondary hover:text-ink'
                   }`}
                 >
                   {filter}
@@ -134,26 +133,26 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
 
             const accentHover =
               project.accent === 'cyan'
-                ? 'hover:border-[#A8E6E1]/35 hover-glow-cyan'
+                ? 'hover:border-accent-cyan/40 hover-glow-cyan'
                 : project.accent === 'lavender'
-                  ? 'hover:border-[#C4B5FD]/35 hover-glow-lavender'
+                  ? 'hover:border-accent-lavender/40 hover-glow-lavender'
                   : project.accent === 'mint'
-                    ? 'hover:border-[#B8F2D8]/35 hover-glow-mint'
-                    : 'hover:border-[#A5C9FF]/35 hover-glow-blue';
+                    ? 'hover:border-accent-mint/40 hover-glow-mint'
+                    : 'hover:border-accent-blue/40 hover-glow-blue';
 
             const cornerGlow =
               project.accent === 'cyan'
-                ? 'from-[#A8E6E1]/20'
+                ? 'from-accent-cyan/20'
                 : project.accent === 'lavender'
-                  ? 'from-[#C4B5FD]/20'
+                  ? 'from-accent-lavender/20'
                   : project.accent === 'mint'
-                    ? 'from-[#B8F2D8]/20'
-                    : 'from-[#A5C9FF]/20';
+                    ? 'from-accent-mint/20'
+                    : 'from-accent-blue/20';
 
             return (
               <article
                 key={project.slug}
-                className={`group relative flex flex-col overflow-hidden rounded-2xl border border-[#A5C9FF]/12 bg-[#172033]/80 transition-all duration-300 hover:-translate-y-1.5 ${accentHover} ${colSpanClass}`}
+                className={`group relative flex flex-col overflow-hidden rounded-2xl border border-edge/12 bg-surface/80 light:bg-surface light:shadow-sm transition-all duration-300 hover:-translate-y-1.5 ${accentHover} ${colSpanClass}`}
               >
                 <div
                   aria-hidden="true"
@@ -162,37 +161,37 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
                 <button
                   type="button"
                   onClick={() => onSelectProject(project)}
-                  className="relative z-10 flex h-full w-full flex-col text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A8E6E1] focus-visible:ring-inset"
+                  className="relative z-10 flex h-full w-full flex-col text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-cyan focus-visible:ring-inset"
                 >
                   <ProjectCardVisual project={project} />
 
                   <div className="flex flex-1 flex-col justify-between p-7">
                     <div>
-                      <p className="font-mono text-xs text-[#A5C9FF]">
+                      <p className="font-mono text-xs text-accent-blue">
                         {project.category}
                       </p>
 
                       <div className="mt-2.5 flex items-start justify-between gap-4">
-                        <h3 className="font-display text-xl font-semibold text-[#F8FAFC] transition-colors group-hover:text-[#A8E6E1]">
+                        <h3 className="font-display text-xl font-semibold text-ink transition-colors group-hover:text-accent-cyan">
                           {project.title}
                         </h3>
                         <ArrowUpRight
-                          className="h-5 w-5 shrink-0 text-[#A7B0C3] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#A8E6E1]"
+                          className="h-5 w-5 shrink-0 text-ink-muted transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent-cyan"
                           aria-hidden="true"
                         />
                       </div>
 
-                      <p className="mt-3 text-sm leading-relaxed text-[#A7B0C3]">
+                      <p className="mt-3 text-sm leading-relaxed text-ink-muted">
                         {project.shortDescription}
                       </p>
                     </div>
 
                     {/* Clean unboxed technology stack separated by typographic dots */}
-                    <div className="mt-6 border-t border-[#A5C9FF]/10 pt-4">
-                      <p className="font-mono text-xs text-[#A7B0C3]/90">
+                    <div className="mt-6 border-t border-edge/10 pt-4">
+                      <p className="font-mono text-xs text-ink-muted/90">
                         {project.technologies.join(' · ')}
                       </p>
-                      <span className="mt-3 inline-flex items-center gap-1.5 text-xs font-medium text-[#A8E6E1]">
+                      <span className="mt-3 inline-flex items-center gap-1.5 text-xs font-medium text-accent-cyan">
                         Inspect case study
                       </span>
                     </div>

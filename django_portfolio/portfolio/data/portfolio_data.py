@@ -621,6 +621,77 @@ BCA_COURSEWORK: list[dict[str, Any]] = [
     },
 ]
 
+CERTIFICATES: list[dict[str, Any]] = [
+    {
+        "id": "symbiosis-generative-ai-architectures",
+        "title": (
+            "Generative AI Architectures and Prompt Engineering for "
+            "Business Strategy & Decision-Making"
+        ),
+        "credential_type": "Advanced Certification Course · Certificate of Completion",
+        "issuer": (
+            "Symbiosis School for Online and Digital Learning (SSODL), "
+            "Symbiosis International (Deemed University)"
+        ),
+        "issued_date": "June 20, 2026",
+        "duration": "Online · Apr 24 – May 29, 2026",
+        "highlights": [
+            "Generative AI system architectures and practical enterprise adoption patterns.",
+            "Structured prompt engineering techniques for analytical and strategic decision-making.",
+            "University-organized advanced certification accredited by Symbiosis International (Deemed University).",
+        ],
+        "pdf_static_path": "portfolio/assets/Ankit_Dhanorkar_Symbiosis_Generative_AI_Certificate.pdf",
+        "download_filename": "Ankit_Dhanorkar_Symbiosis_Generative_AI_Certificate.pdf",
+    },
+    {
+        "id": "be10x-ai-product-content-specialist",
+        "title": "Certified AI Product & Content Creation Specialist",
+        "credential_type": "Certificate of Mastery · AI Career Accelerator Program",
+        "issuer": "be10X",
+        "issued_date": "December 1, 2026",
+        "duration": "",
+        "highlights": [
+            "AI-Powered Website & Product Development workflows.",
+            "AI Content Creation and AI-Powered Visual Content Production.",
+            "Automated faceless YouTube & Instagram channel creation systems.",
+        ],
+        "pdf_static_path": "portfolio/assets/Ankit_Dhanorkar_Certified_AI_Product_Content_Specialist.pdf",
+        "download_filename": "Ankit_Dhanorkar_Certified_AI_Product_Content_Specialist.pdf",
+    },
+    {
+        "id": "be10x-voice-ai-ads-specialist",
+        "title": "Certified Voice AI & Ads Specialist",
+        "credential_type": (
+            "Certificate of Mastery · Build Side Income Using AI Accelerator Program"
+        ),
+        "issuer": "be10X",
+        "issued_date": "December 1, 2026",
+        "duration": "",
+        "highlights": [
+            "Develop smart, real-time AI voice agents for business communication and automation.",
+            "Create AI-powered marketing ads for business promotion and audience engagement.",
+            "Apply voice AI and generative AI technologies to enhance customer interactions and marketing workflows.",
+        ],
+        "pdf_static_path": "portfolio/assets/Ankit_Dhanorkar_Certified_Voice_AI_Ads_Specialist.pdf",
+        "download_filename": "Ankit_Dhanorkar_Certified_Voice_AI_Ads_Specialist.pdf",
+    },
+    {
+        "id": "be10x-ai-tools-claude-workshop",
+        "title": "AI Tools & Claude Workshop",
+        "credential_type": "Certificate of Completion · AI Tools Workshop",
+        "issuer": "be10X",
+        "issued_date": "October 25, 2026",
+        "duration": "",
+        "highlights": [
+            "AI-assisted coding and debugging acceleration workflows.",
+            "Rapid data analysis and structured insight extraction using AI tools.",
+            "Fast presentation generation and productivity automation with Claude and AI tools.",
+        ],
+        "pdf_static_path": "portfolio/assets/Ankit_Dhanorkar_AI_Tools_Claude_Workshop_Certificate.pdf",
+        "download_filename": "Ankit_Dhanorkar_AI_Tools_Claude_Workshop_Certificate.pdf",
+    },
+]
+
 
 def get_project_by_slug(slug: str) -> dict[str, Any] | None:
     """Return a single project dictionary matching the given URL slug."""
