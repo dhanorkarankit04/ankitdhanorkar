@@ -644,6 +644,23 @@ CERTIFICATES: list[dict[str, Any]] = [
         "download_filename": "Ankit_Dhanorkar_Symbiosis_Generative_AI_Certificate.pdf",
     },
     {
+        "id": "oneroadmap-symbiosis-ai-in-action",
+        "title": "AI in Action: From Data to Intelligent Decisions",
+        "credential_type": "Certificate of Achievement · Live Webinar",
+        "issuer": (
+            "One Roadmap · Symbiosis School for Online and Digital Learning (SSODL)"
+        ),
+        "issued_date": "October 31, 2026",
+        "duration": "Credential ID: 6559-6ae5bd7791312fe0f998c097",
+        "highlights": [
+            "Completed live webinar organised by One Roadmap in collaboration with Symbiosis School for Online and Digital Learning.",
+            "Focused on transforming structured operational data into AI-assisted intelligent decisions.",
+            "Verified certificate of achievement with credential ID 6559-6ae5bd7791312fe0f998c097.",
+        ],
+        "pdf_static_path": "portfolio/assets/Ankit_Dhanorkar_OneRoadmap_Symbiosis_AI_In_Action_Certificate.jpg",
+        "download_filename": "Ankit_Dhanorkar_OneRoadmap_Symbiosis_AI_In_Action_Certificate.jpg",
+    },
+    {
         "id": "be10x-ai-product-content-specialist",
         "title": "Certified AI Product & Content Creation Specialist",
         "credential_type": "Certificate of Mastery · AI Career Accelerator Program",

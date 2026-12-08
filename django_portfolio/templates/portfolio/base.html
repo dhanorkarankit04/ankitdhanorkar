@@ -50,7 +50,7 @@
       <div aria-hidden="true" class="h-[2px] w-full overflow-hidden">
         <div id="scroll-progress-bar" class="h-full origin-left bg-gradient-to-r from-[#A8E6E1] via-[#A5C9FF] to-[#C4B5FD]" style="transform: scaleX(0);"></div>
       </div>
-      <div class="mx-auto flex h-16 max-w-7xl items-center justify-between gap-8 px-6 lg:px-8">
+      <div class="mx-auto flex h-16 max-w-[1600px] items-center justify-between gap-8 px-6 lg:px-8">
         <a href="/" class="font-display text-lg font-semibold tracking-tight text-[#F8FAFC] whitespace-nowrap shrink-0">
           {{ profile.name }}
         </a>
@@ -81,7 +81,7 @@
       </div>
 
       <div id="mobile-nav-drawer" class="hidden md:hidden border-b border-[#A5C9FF]/15 bg-[#0B1020]/96 backdrop-blur-xl">
-        <nav aria-label="Mobile navigation" class="mx-auto flex max-w-7xl flex-col gap-1 px-6 py-5">
+        <nav aria-label="Mobile navigation" class="mx-auto flex max-w-[1600px] flex-col gap-1 px-6 py-5">
           <a href="/#about" class="mobile-nav-link flex min-h-[44px] items-center rounded-lg px-3 text-base font-medium text-[#A7B0C3] hover:bg-[#172033] hover:text-[#F8FAFC]">About</a>
           <a href="/#skills" class="mobile-nav-link flex min-h-[44px] items-center rounded-lg px-3 text-base font-medium text-[#A7B0C3] hover:bg-[#172033] hover:text-[#F8FAFC]">Skills</a>
           <a href="/#projects" class="mobile-nav-link flex min-h-[44px] items-center rounded-lg px-3 text-base font-medium text-[#A7B0C3] hover:bg-[#172033] hover:text-[#F8FAFC]">Projects</a>
@@ -97,7 +97,7 @@
     </main>
 
     <footer class="border-t border-[#A5C9FF]/10 bg-[#0B1020] py-10">
-      <div class="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-6 sm:flex-row sm:items-center lg:px-8">
+      <div class="mx-auto flex max-w-[1600px] flex-col items-start justify-between gap-6 px-6 sm:flex-row sm:items-center lg:px-8">
         <div>
           <p class="font-display text-sm font-semibold text-[#F8FAFC]">{{ profile.full_name }}</p>
           <p class="mt-1 text-xs text-[#A7B0C3]">© {% now "Y" %} {{ profile.full_name }} · {{ profile.location }}</p>

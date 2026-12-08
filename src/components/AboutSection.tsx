@@ -10,7 +10,7 @@ export function AboutSection() {
       aria-labelledby="about-heading"
       className="relative border-t border-edge/10 py-24 lg:py-32"
     >
-      <div className="mx-auto max-w-7xl px-6 lg:px-8">
+      <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-8">
         <div className="scroll-reveal max-w-3xl">
           <p className="font-mono text-xs tracking-wide text-accent-cyan">
             02. About

@@ -59,7 +59,7 @@ export function CertificationsSection({
       aria-labelledby="certifications-heading"
       className="relative border-t border-edge/10 bg-canvas-secondary/45 light:bg-canvas-secondary/70 py-24 lg:py-32"
     >
-      <div className="mx-auto max-w-7xl px-6 lg:px-8">
+      <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-8">
         <div className="scroll-reveal flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div className="max-w-2xl">
             <p className="font-mono text-xs tracking-wide text-accent-lavender">
@@ -73,21 +73,28 @@ export function CertificationsSection({
             </h2>
           </div>
           <p className="max-w-md text-sm leading-relaxed text-ink-muted">
-            Completed certifications in Generative AI architectures, prompt
-            engineering, voice AI agents, and AI product development—each
-            available for direct PDF inspection.
+            Completed certifications in Generative AI architectures, data-driven
+            AI decision-making, prompt engineering, voice AI agents, and AI
+            product development—each available for direct inspection.
           </p>
         </div>
 
-        <div className="mt-14 grid grid-cols-1 gap-7 md:grid-cols-2">
+        {/* Balanced 2 + 3 architectural grid on large screens */}
+        <div className="mt-14 grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-6">
           {CERTIFICATES.map((cert, idx) => {
             const accent = ACCENT_STYLES[cert.accent];
+            const colSpanClass =
+              CERTIFICATES.length === 5
+                ? idx < 2
+                  ? 'lg:col-span-3'
+                  : 'lg:col-span-2'
+                : 'lg:col-span-3';
 
             return (
               <article
                 key={cert.id}
-                style={{ transitionDelay: `${(idx % 2) * 80}ms` }}
-                className={`scroll-reveal group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-edge/12 bg-surface/75 light:bg-surface light:shadow-sm p-7 transition-all duration-300 hover:-translate-y-1.5 ${accent.hoverBorder} ${accent.hoverGlow}`}
+                style={{ transitionDelay: `${(idx % 3) * 70}ms` }}
+                className={`scroll-reveal group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-edge/12 bg-surface/75 light:bg-surface light:shadow-sm p-7 transition-all duration-300 hover:-translate-y-1.5 ${accent.hoverBorder} ${accent.hoverGlow} ${colSpanClass}`}
               >
                 <div
                   aria-hidden="true"
@@ -123,6 +130,12 @@ export function CertificationsSection({
                     {cert.issuer}
                   </p>
 
+                  {cert.credentialId && (
+                    <p className="mt-2 font-mono text-[11px] text-ink-muted break-all">
+                      Credential ID: {cert.credentialId}
+                    </p>
+                  )}
+
                   <ul className="mt-5 space-y-2 border-t border-edge/10 pt-4">
                     {cert.highlights.map((point) => (
                       <li
@@ -150,12 +163,16 @@ export function CertificationsSection({
                   </button>
 
                   <a
-                    href={cert.pdfUrl}
+                    href={cert.fileUrl}
                     download={cert.downloadFileName}
                     className="inline-flex min-h-[40px] items-center justify-center gap-2 rounded-lg border border-edge/15 bg-transparent px-4 py-2 text-xs font-medium text-ink-muted transition-colors hover:border-edge/35 hover:text-ink"
                   >
                     <Download className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>Download PDF</span>
+                    <span>
+                      {cert.fileType === 'image'
+                        ? 'Download Image'
+                        : 'Download PDF'}
+                    </span>
                   </a>
                 </div>
               </article>

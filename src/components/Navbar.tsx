@@ -76,7 +76,7 @@ export function Navbar({ activeSection, theme, onToggleTheme }: NavbarProps) {
       </div>
 
       {/* Strict 3-Zone Top Bar Contract */}
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-8 px-6 lg:px-8">
+      <div className="mx-auto flex h-16 max-w-[1600px] items-center justify-between gap-8 px-4 sm:px-6 lg:px-8">
         {/* Zone 1: Single-line Brand Wordmark */}
         <a
           href="#top"
@@ -163,7 +163,7 @@ export function Navbar({ activeSection, theme, onToggleTheme }: NavbarProps) {
       >
         <nav
           aria-label="Mobile navigation"
-          className="mx-auto flex max-w-7xl flex-col gap-1 px-6 py-5"
+          className="mx-auto flex max-w-[1600px] flex-col gap-1 px-4 sm:px-6 py-5"
         >
           {NAV_LINKS.map((link) => (
             <a

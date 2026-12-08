@@ -12,7 +12,7 @@ export function EducationResumeSection() {
       aria-labelledby="education-resume-heading"
       className="relative border-t border-edge/10 py-24 lg:py-32"
     >
-      <div className="mx-auto max-w-7xl px-6 lg:px-8">
+      <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-10">
           {/* Left: Education & Relevant BCA Academic Coursework */}
           <div className="scroll-reveal lg:col-span-6">

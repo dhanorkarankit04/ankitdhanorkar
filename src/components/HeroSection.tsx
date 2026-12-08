@@ -131,7 +131,7 @@ export function HeroSection({ theme }: HeroSectionProps) {
         }}
       />
 
-      <div className="relative z-10 mx-auto w-full max-w-7xl px-6 lg:px-8">
+      <div className="relative z-10 mx-auto w-full max-w-[1600px] px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 items-stretch gap-12 lg:grid-cols-12 lg:gap-10">
           {/* Left Column: Editorial Hierarchy & Actions */}
           <div className="flex flex-col justify-center lg:col-span-7">

@@ -113,9 +113,11 @@ export interface CertificateItem {
   issuer: string;
   issuedDate: string;
   duration?: string;
+  credentialId?: string;
   accent: 'cyan' | 'lavender' | 'blue' | 'mint';
   highlights: string[];
-  pdfUrl: string;
+  fileUrl: string;
+  fileType: 'pdf' | 'image';
   downloadFileName: string;
 }
 
@@ -628,9 +630,29 @@ export const CERTIFICATES: CertificateItem[] = [
       'Structured prompt engineering techniques for analytical and strategic decision-making.',
       'University-organized advanced certification accredited by Symbiosis International (Deemed University).',
     ],
-    pdfUrl: assetUrl('assets/aistudio/Ankit_Kishor_Dhanorkar__946b519f.pdf'),
+    fileUrl: assetUrl('assets/aistudio/Ankit_Kishor_Dhanorkar__946b519f.pdf'),
+    fileType: 'pdf',
     downloadFileName:
       'Ankit_Dhanorkar_Symbiosis_Generative_AI_Certificate.pdf',
+  },
+  {
+    id: 'oneroadmap-symbiosis-ai-in-action',
+    title: 'AI in Action: From Data to Intelligent Decisions',
+    credentialType: 'Certificate of Achievement · Live Webinar',
+    issuer:
+      'One Roadmap · Symbiosis School for Online and Digital Learning (SSODL)',
+    issuedDate: 'October 31, 2026',
+    credentialId: '6559-6ae5bd7791312fe0f998c097',
+    accent: 'blue',
+    highlights: [
+      'Completed live webinar organised by One Roadmap in collaboration with Symbiosis School for Online and Digital Learning.',
+      'Focused on transforming structured operational data into AI-assisted intelligent decisions.',
+      'Verified certificate of achievement with credential ID 6559-6ae5bd7791312fe0f998c097.',
+    ],
+    fileUrl: assetUrl('assets/aistudio/1793454910702_36d53b65.jpg'),
+    fileType: 'image',
+    downloadFileName:
+      'Ankit_Dhanorkar_OneRoadmap_Symbiosis_AI_In_Action_Certificate.jpg',
   },
   {
     id: 'be10x-ai-product-content-specialist',
@@ -644,7 +666,8 @@ export const CERTIFICATES: CertificateItem[] = [
       'AI Content Creation and AI-Powered Visual Content Production.',
       'Automated faceless YouTube & Instagram channel creation systems.',
     ],
-    pdfUrl: assetUrl('assets/aistudio/Certificate__1__021df50e.pdf'),
+    fileUrl: assetUrl('assets/aistudio/Certificate__1__021df50e.pdf'),
+    fileType: 'pdf',
     downloadFileName:
       'Ankit_Dhanorkar_Certified_AI_Product_Content_Specialist.pdf',
   },
@@ -655,13 +678,14 @@ export const CERTIFICATES: CertificateItem[] = [
       'Certificate of Mastery · Build Side Income Using AI Accelerator Program',
     issuer: 'be10X',
     issuedDate: 'December 1, 2026',
-    accent: 'blue',
+    accent: 'cyan',
     highlights: [
       'Develop smart, real-time AI voice agents for business communication and automation.',
       'Create AI-powered marketing ads for business promotion and audience engagement.',
       'Apply voice AI and generative AI technologies to enhance customer interactions and marketing workflows.',
     ],
-    pdfUrl: assetUrl('assets/aistudio/Certificate__2__0e12b374.pdf'),
+    fileUrl: assetUrl('assets/aistudio/Certificate__2__0e12b374.pdf'),
+    fileType: 'pdf',
     downloadFileName:
       'Ankit_Dhanorkar_Certified_Voice_AI_Ads_Specialist.pdf',
   },
@@ -677,7 +701,8 @@ export const CERTIFICATES: CertificateItem[] = [
       'Rapid data analysis and structured insight extraction using AI tools.',
       'Fast presentation generation and productivity automation with Claude and AI tools.',
     ],
-    pdfUrl: assetUrl('assets/aistudio/Certificate__3__6c3abdd9.pdf'),
+    fileUrl: assetUrl('assets/aistudio/Certificate__3__6c3abdd9.pdf'),
+    fileType: 'pdf',
     downloadFileName:
       'Ankit_Dhanorkar_AI_Tools_Claude_Workshop_Certificate.pdf',
   },

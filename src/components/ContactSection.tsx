@@ -39,7 +39,7 @@ export function ContactSection() {
       aria-labelledby="contact-heading"
       className="relative border-t border-edge/10 bg-canvas-secondary/45 light:bg-canvas-secondary/70 py-24 lg:py-32"
     >
-      <div className="mx-auto max-w-7xl px-6 lg:px-8">
+      <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-8">
         <div className="scroll-reveal relative overflow-hidden rounded-2xl border border-edge/16 bg-surface/75 light:bg-surface light:shadow-sm p-8 sm:p-12 lg:p-14">
           <div
             aria-hidden="true"

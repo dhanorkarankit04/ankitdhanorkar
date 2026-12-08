@@ -47,6 +47,7 @@ export function CertificatePreviewModal({
   const prevCert =
     CERTIFICATES[(currentIdx - 1 + CERTIFICATES.length) % CERTIFICATES.length];
   const nextCert = CERTIFICATES[(currentIdx + 1) % CERTIFICATES.length];
+  const isImage = certificate.fileType === 'image';
 
   return (
     <div
@@ -86,39 +87,53 @@ export function CertificatePreviewModal({
           </button>
         </div>
 
-        {/* Embedded PDF Viewer */}
+        {/* Embedded Certificate Viewer (PDF or Image) */}
         <div className="flex-1 overflow-y-auto p-4 sm:p-6">
           <div className="overflow-hidden rounded-xl border border-edge/15 bg-white">
-            <iframe
-              src={`${certificate.pdfUrl}#view=FitH`}
-              title={`${certificate.title} PDF Certificate`}
-              className="h-[58vh] w-full sm:h-[64vh]"
-            />
+            {isImage ? (
+              <img
+                src={certificate.fileUrl}
+                alt={`${certificate.title} Certificate`}
+                referrerPolicy="no-referrer"
+                className="mx-auto max-h-[64vh] w-full object-contain bg-[#111827]"
+              />
+            ) : (
+              <iframe
+                src={`${certificate.fileUrl}#view=FitH`}
+                title={`${certificate.title} PDF Certificate`}
+                className="h-[58vh] w-full sm:h-[64vh]"
+              />
+            )}
           </div>
 
           <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-            <p className="font-mono text-xs text-ink-muted">
-              {certificate.credentialType}
-            </p>
+            <div className="font-mono text-xs text-ink-muted">
+              <p>{certificate.credentialType}</p>
+              {certificate.credentialId && (
+                <p className="mt-0.5 text-[11px] text-accent-cyan">
+                  Credential ID: {certificate.credentialId}
+                </p>
+              )}
+            </div>
 
             <div className="flex flex-wrap items-center gap-3">
               <a
-                href={certificate.pdfUrl}
+                href={certificate.fileUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex min-h-[40px] items-center gap-2 rounded-lg border border-edge/20 bg-canvas/70 light:bg-canvas-secondary px-4 py-2 text-xs font-medium text-ink transition-colors hover:border-accent-cyan/50 hover:text-accent-cyan"
               >
                 <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Open Full PDF</span>
+                <span>{isImage ? 'Open Full Image' : 'Open Full PDF'}</span>
               </a>
 
               <a
-                href={certificate.pdfUrl}
+                href={certificate.fileUrl}
                 download={certificate.downloadFileName}
                 className="cta-primary-glow inline-flex min-h-[40px] items-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold"
               >
                 <Download className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Download PDF</span>
+                <span>{isImage ? 'Download Image' : 'Download PDF'}</span>
               </a>
             </div>
           </div>

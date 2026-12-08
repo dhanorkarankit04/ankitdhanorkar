@@ -5,7 +5,7 @@ export function Footer() {
 
   return (
     <footer className="border-t border-edge/10 bg-canvas py-10">
-      <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-6 sm:flex-row sm:items-center lg:px-8">
+      <div className="mx-auto flex max-w-[1600px] flex-col items-start justify-between gap-6 px-4 sm:flex-row sm:items-center sm:px-6 lg:px-8">
         <div>
           <p className="font-display text-sm font-semibold text-ink">
             {PROFILE.fullName}
