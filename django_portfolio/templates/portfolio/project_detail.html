@@ -11,10 +11,17 @@
 
     <header class="mt-8 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
       <div class="lg:col-span-7">
-        <p class="font-mono text-xs text-[#A5C9FF]">{{ project.category }}</p>
+        <p class="font-mono text-xs text-[#A5C9FF]">
+          {{ project.category }}{% if project.application_type %} · {{ project.application_type }}{% endif %}{% if project.version %} · v{{ project.version }}{% endif %}
+        </p>
         <h1 class="mt-3 font-display text-4xl font-bold tracking-tight text-[#F8FAFC] sm:text-5xl">
           {{ project.title }}
         </h1>
+        {% if project.subtitle %}
+        <p class="mt-2 font-display text-lg font-medium text-[#A8E6E1]">
+          {{ project.subtitle }}
+        </p>
+        {% endif %}
         <p class="mt-5 text-base leading-relaxed text-[#A7B0C3] sm:text-lg">
           {{ project.short_description }}
         </p>
@@ -34,6 +41,17 @@
       </div>
     </header>
 
+    {% if project.detailed_overview %}
+    <section class="mt-10 rounded-2xl border border-[#A5C9FF]/12 bg-[#172033]/75 p-7">
+      <h2 class="font-mono text-xs text-[#A8E6E1]">Detailed Project Overview</h2>
+      <div class="mt-3 space-y-3 text-sm leading-relaxed text-[#A7B0C3]">
+        {% for paragraph in project.detailed_overview %}
+        <p>{{ paragraph }}</p>
+        {% endfor %}
+      </div>
+    </section>
+    {% endif %}
+
     <div class="mt-14 grid grid-cols-1 gap-8 border-t border-[#A5C9FF]/12 pt-12 md:grid-cols-2">
       <section class="rounded-2xl border border-[#A5C9FF]/12 bg-[#172033]/75 p-7">
         <h2 class="font-mono text-xs text-[#A8E6E1]">01. Problem Statement</h2>
@@ -51,13 +69,13 @@
       </section>
 
       <section class="rounded-2xl border border-[#A5C9FF]/12 bg-[#172033]/75 p-7">
-        <h2 class="font-mono text-xs text-[#B8F2D8]">04. Verified Results</h2>
+        <h2 class="font-mono text-xs text-[#B8F2D8]">04. Operational Status</h2>
         <p class="mt-3 text-sm leading-relaxed text-[#A7B0C3]">{{ project.results_status }}</p>
       </section>
     </div>
 
     <section class="mt-8 rounded-2xl border border-[#A5C9FF]/12 bg-[#172033]/75 p-8">
-      <h2 class="font-mono text-xs text-[#A8E6E1]">05. Architecture Details</h2>
+      <h2 class="font-mono text-xs text-[#A8E6E1]">05. Technical Architecture</h2>
       <ul class="mt-5 space-y-3">
         {% for detail in project.architecture_details %}
         <li class="flex items-start gap-3 text-sm leading-relaxed text-[#F8FAFC]/90">
@@ -67,6 +85,56 @@
         {% endfor %}
       </ul>
 
+      {% if project.data_flow_steps %}
+      <div class="mt-8 border-t border-[#A5C9FF]/12 pt-8">
+        <h3 class="font-mono text-xs text-[#A5C9FF]">06. End-to-End Data Flow</h3>
+        <ol class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {% for step in project.data_flow_steps %}
+          <li class="rounded-xl border border-[#A5C9FF]/12 bg-[#10182A]/70 p-4">
+            <span class="font-mono text-xs text-[#A8E6E1]">STEP 0{{ forloop.counter }}</span>
+            <p class="mt-2 text-xs leading-relaxed text-[#F8FAFC]/90">{{ step }}</p>
+          </li>
+          {% endfor %}
+        </ol>
+      </div>
+      {% endif %}
+
+      {% if project.key_features %}
+      <div class="mt-8 border-t border-[#A5C9FF]/12 pt-8">
+        <h3 class="font-mono text-xs text-[#C4B5FD]">07. Key Features</h3>
+        <ul class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {% for feature in project.key_features %}
+          <li class="text-sm leading-relaxed text-[#F8FAFC]/90">• {{ feature }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% endif %}
+
+      {% if project.technical_highlights or project.business_benefits %}
+      <div class="mt-8 grid grid-cols-1 gap-8 border-t border-[#A5C9FF]/12 pt-8 md:grid-cols-2">
+        {% if project.technical_highlights %}
+        <div>
+          <h3 class="font-mono text-xs text-[#A8E6E1]">08. Technical Highlights</h3>
+          <ul class="mt-4 space-y-2 text-sm leading-relaxed text-[#F8FAFC]/90">
+            {% for item in project.technical_highlights %}
+            <li>• {{ item }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+        {% endif %}
+        {% if project.business_benefits %}
+        <div>
+          <h3 class="font-mono text-xs text-[#B8F2D8]">09. Business Benefits</h3>
+          <ul class="mt-4 space-y-2 text-sm leading-relaxed text-[#F8FAFC]/90">
+            {% for item in project.business_benefits %}
+            <li>• {{ item }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+        {% endif %}
+      </div>
+      {% endif %}
+
       <div class="mt-8 border-t border-[#A5C9FF]/12 pt-6">
         {% if project.github_url %}
         <a href="{{ project.github_url }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-lg bg-[#A8E6E1] px-4 py-2 text-xs font-semibold text-[#0B1020]">
@@ -75,7 +143,7 @@
         </a>
         {% else %}
         <p class="font-mono text-xs text-[#A7B0C3]">
-          Repository: Private / Internal production software (link published only when publicly available).
+          Repository: Private / Internal production software — source code and studio paths are confidential.
         </p>
         {% endif %}
       </div>

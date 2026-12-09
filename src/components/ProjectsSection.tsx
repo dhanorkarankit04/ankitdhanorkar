@@ -12,13 +12,31 @@ interface ProjectsSectionProps {
 
 const FILTER_OPTIONS: ProjectFilterCategory[] = [
   'All',
+  'Data Automation',
+  'Desktop Software',
   'VFX Pipeline',
   'AI & Automation',
-  'Desktop Software',
   'Business Software',
 ];
 
-function ProjectCardVisual({ project }: { project: ProjectItem }) {
+function matchesFilter(
+  project: ProjectItem,
+  filter: ProjectFilterCategory
+): boolean {
+  if (filter === 'All') return true;
+  if (project.filterGroups && project.filterGroups.length > 0) {
+    return project.filterGroups.includes(filter);
+  }
+  return project.filterGroup === filter;
+}
+
+function ProjectCardVisual({
+  project,
+  featured = false,
+}: {
+  project: ProjectItem;
+  featured?: boolean;
+}) {
   const [failed, setFailed] = useState(false);
 
   const variantTint =
@@ -26,10 +44,18 @@ function ProjectCardVisual({ project }: { project: ProjectItem }) {
       ? 'from-[#0B1020]/85 via-[#C4B5FD]/10 to-transparent light:from-surface/35 light:via-transparent'
       : project.visualVariant === 'budget'
         ? 'from-[#0B1020]/85 via-[#A5C9FF]/12 to-transparent light:from-surface/35 light:via-transparent'
-        : 'from-[#0B1020]/80 via-[#0B1020]/20 to-transparent light:from-surface/30 light:via-transparent';
+        : project.visualVariant === 'data-io'
+          ? 'from-[#0B1020]/75 via-[#A8E6E1]/10 to-transparent light:from-surface/25 light:via-transparent'
+          : 'from-[#0B1020]/80 via-[#0B1020]/20 to-transparent light:from-surface/30 light:via-transparent';
 
   return (
-    <div className="relative aspect-[16/10] w-full overflow-hidden bg-canvas-secondary">
+    <div
+      className={`relative w-full overflow-hidden bg-canvas-secondary ${
+        featured
+          ? 'aspect-[16/10] lg:aspect-auto lg:h-full lg:min-h-[300px]'
+          : 'aspect-[16/10]'
+      }`}
+    >
       {!failed ? (
         <img
           src={project.imageSrc}
@@ -63,10 +89,9 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
   const [activeFilter, setActiveFilter] =
     useState<ProjectFilterCategory>('All');
 
-  const filteredProjects =
-    activeFilter === 'All'
-      ? PROJECTS
-      : PROJECTS.filter((project) => project.filterGroup === activeFilter);
+  const filteredProjects = PROJECTS.filter((project) =>
+    matchesFilter(project, activeFilter)
+  );
 
   return (
     <section
@@ -78,19 +103,22 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
         <div className="scroll-reveal flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
             <p className="font-mono text-xs tracking-wide text-accent-cyan">
-              04. Featured Projects
+              04. Featured Projects ·{' '}
+              <span className="tabular-nums text-ink-muted">
+                {filteredProjects.length} of {PROJECTS.length} shown
+              </span>
             </p>
             <h2
               id="projects-heading"
               className="mt-3 font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl"
             >
-              Selected Software &amp; Pipeline Engineering Work
+              Selected Software, Data Automation &amp; Pipeline Work
             </h2>
             <p className="mt-4 text-base text-ink-muted">
-              Production tools, n8n &amp; AI agent workflows, desktop Qt
-              applications, and internal business software engineered for
-              reliability and clarity. Select any project to inspect its
-              architecture and engineering details.
+              Production data ingestion systems, desktop PyQt5 applications,
+              n8n &amp; AI agent workflows, VFX pipeline tools, and internal
+              business software engineered for reliability and clarity. Select
+              any project to inspect its architecture and engineering details.
             </p>
           </div>
 
@@ -102,19 +130,30 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
           >
             {FILTER_OPTIONS.map((filter) => {
               const isSelected = activeFilter === filter;
+              const count = PROJECTS.filter((project) =>
+                matchesFilter(project, filter)
+              ).length;
+
               return (
                 <button
                   key={filter}
                   type="button"
                   aria-pressed={isSelected}
                   onClick={() => setActiveFilter(filter)}
-                  className={`min-h-[38px] rounded-lg px-3.5 py-2 text-xs font-medium whitespace-nowrap transition-all duration-200 ${
+                  className={`inline-flex min-h-[38px] items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-medium whitespace-nowrap transition-all duration-200 ${
                     isSelected
                       ? 'bg-gradient-to-r from-accent-cyan to-accent-blue text-cta-ink font-semibold shadow-sm'
                       : 'text-ink-muted hover:bg-surface light:hover:bg-canvas-secondary hover:text-ink'
                   }`}
                 >
-                  {filter}
+                  <span>{filter}</span>
+                  <span
+                    className={`font-mono text-[11px] tabular-nums ${
+                      isSelected ? 'text-cta-ink/80' : 'text-ink-muted/70'
+                    }`}
+                  >
+                    {count}
+                  </span>
                 </button>
               );
             })}
@@ -123,13 +162,19 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
 
         {/* Project Cards Grid */}
         <div className="mt-14 grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-6">
-          {filteredProjects.map((project) => {
-            const colSpanClass =
-              filteredProjects.length >= 3
+          {filteredProjects.map((project, index) => {
+            const isFeaturedSpotlight =
+              activeFilter === 'All' &&
+              index === 0 &&
+              filteredProjects.length === 7;
+
+            const colSpanClass = isFeaturedSpotlight
+              ? 'md:col-span-2 lg:col-span-6'
+              : filteredProjects.length >= 3
                 ? 'lg:col-span-2'
                 : filteredProjects.length === 2
                   ? 'lg:col-span-3'
-                  : 'lg:col-span-4';
+                  : 'md:col-span-2 lg:col-span-4';
 
             const accentHover =
               project.accent === 'cyan'
@@ -161,29 +206,80 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
                 <button
                   type="button"
                   onClick={() => onSelectProject(project)}
-                  className="relative z-10 flex h-full w-full flex-col text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-cyan focus-visible:ring-inset"
+                  className={`relative z-10 h-full w-full text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-cyan focus-visible:ring-inset ${
+                    isFeaturedSpotlight
+                      ? 'grid grid-cols-1 lg:grid-cols-12'
+                      : 'flex flex-col'
+                  }`}
                 >
-                  <ProjectCardVisual project={project} />
+                  <div className={isFeaturedSpotlight ? 'lg:col-span-5' : ''}>
+                    <ProjectCardVisual
+                      project={project}
+                      featured={isFeaturedSpotlight}
+                    />
+                  </div>
 
-                  <div className="flex flex-1 flex-col justify-between p-7">
+                  <div
+                    className={`flex flex-1 flex-col justify-between ${
+                      isFeaturedSpotlight
+                        ? 'p-7 sm:p-8 lg:col-span-7 lg:p-10'
+                        : 'p-7'
+                    }`}
+                  >
                     <div>
-                      <p className="font-mono text-xs text-accent-blue">
-                        {project.category}
-                      </p>
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <p className="font-mono text-xs text-accent-blue">
+                          {project.category}
+                        </p>
+                        {(project.applicationType || project.version) && (
+                          <p className="font-mono text-xs text-accent-lavender tabular-nums">
+                            {[
+                              project.applicationType,
+                              project.version ? `v${project.version}` : null,
+                            ]
+                              .filter(Boolean)
+                              .join(' · ')}
+                          </p>
+                        )}
+                      </div>
 
                       <div className="mt-2.5 flex items-start justify-between gap-4">
-                        <h3 className="font-display text-xl font-semibold text-ink transition-colors group-hover:text-accent-cyan">
-                          {project.title}
-                        </h3>
+                        <div>
+                          <h3
+                            className={`font-display font-semibold text-ink transition-colors group-hover:text-accent-cyan ${
+                              isFeaturedSpotlight
+                                ? 'text-2xl sm:text-3xl'
+                                : 'text-xl'
+                            }`}
+                          >
+                            {project.title}
+                          </h3>
+                          {project.subtitle && (
+                            <p className="mt-1 text-sm font-medium text-ink/85">
+                              {project.subtitle}
+                            </p>
+                          )}
+                        </div>
                         <ArrowUpRight
                           className="h-5 w-5 shrink-0 text-ink-muted transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent-cyan"
                           aria-hidden="true"
                         />
                       </div>
 
-                      <p className="mt-3 text-sm leading-relaxed text-ink-muted">
+                      <p
+                        className={`mt-3 leading-relaxed text-ink-muted ${
+                          isFeaturedSpotlight ? 'text-sm sm:text-base' : 'text-sm'
+                        }`}
+                      >
                         {project.shortDescription}
                       </p>
+
+                      {isFeaturedSpotlight && project.technicalHighlights && (
+                        <p className="mt-4 font-mono text-xs text-accent-mint/95">
+                          Architecture · Multithreaded Workers · MySQL &amp;
+                          PostgreSQL · Recovery &amp; Verification
+                        </p>
+                      )}
                     </div>
 
                     {/* Clean unboxed technology stack separated by typographic dots */}
@@ -192,7 +288,9 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
                         {project.technologies.join(' · ')}
                       </p>
                       <span className="mt-3 inline-flex items-center gap-1.5 text-xs font-medium text-accent-cyan">
-                        Inspect case study
+                        {project.hasArchitectureDiagram
+                          ? 'Inspect architecture & case study'
+                          : 'Inspect case study'}
                       </span>
                     </div>
                   </div>

@@ -12,7 +12,7 @@ PROFILE: dict[str, Any] = {
     "name": "Ankit Dhanorkar",
     "full_name": "Ankit Kishor Dhanorkar",
     "positioning": (
-        "Python Software Developer · Application Development · VFX Pipeline Automation"
+        "Python Software Developer · Backend & Data Automation · VFX Pipeline Developer"
     ),
     "hero_headline": "Building Intelligent Software & Creative Technology.",
     "professional_headline": (
@@ -20,24 +20,27 @@ PROFILE: dict[str, Any] = {
     ),
     "animated_roles": [
         "Python Software Developer",
-        "Application Developer",
+        "Backend & Data Automation Engineer",
+        "Desktop Application Developer",
         "VFX Pipeline Developer",
         "AI Agent & n8n Workflow Engineer",
     ],
     "hero_supporting_text": (
-        "I design and develop custom Python applications, n8n & AI agent "
-        "automation workflows, Nuke pipeline tools, and scalable workflow "
-        "solutions bridging software engineering, intelligent automation, and "
-        "visual effects production."
+        "I design and develop modular Python desktop applications, backend & "
+        "data automation systems, n8n & AI agent workflows, and VFX pipeline "
+        "tools—bridging enterprise software engineering, multithreaded data "
+        "ingestion, and production operations."
     ),
     "about_intro": (
-        "Python developer and VFX Pipeline TD with 16+ years in VFX production, "
-        "specializing in pipeline automation, n8n & AI agent workflow "
-        "orchestration, Nuke scripting, custom applications, file validation, "
-        "and workflow optimization."
+        "Python Software Developer, Backend Developer, and VFX Pipeline TD with "
+        "16+ years in studio production, specializing in modular PyQt5 desktop "
+        "applications, automated data ingestion, PostgreSQL/MySQL workflows, "
+        "Node.js & Django services, n8n & AI agent orchestration, and pipeline "
+        "engineering."
     ),
     "about_philosophy": (
-        "Developed internal tools for shot workflows, automated validation, "
+        "Developed internal software including Data IO Tool for automated "
+        "production media ingestion, ShotSnap, automated shot output validation, "
         "attendance tracking, and vendor/client budget management—alongside "
         "event-driven n8n and AI agent workflows—while bringing hands-on "
         "production leadership as a former Paint Lead, Paint Supervisor, and "
@@ -144,14 +147,28 @@ SKILL_CATEGORIES: list[dict[str, Any]] = [
         "title": "Programming & Scripting",
         "accent": "cyan",
         "icon": "code-2",
-        "skills": ["Python", "PHP", "Bash", "JavaScript", "Java (academic coursework)"],
+        "skills": [
+            "Python",
+            "JavaScript",
+            "PHP",
+            "Bash",
+            "JSON",
+            "Java (academic coursework)",
+        ],
     },
     {
         "id": "backend",
         "title": "Web & Backend",
         "accent": "blue",
         "icon": "server",
-        "skills": ["Django", "HTML & CSS", "Nginx", "Gunicorn", "Redis"],
+        "skills": [
+            "Django",
+            "Node.js",
+            "REST APIs & Webhooks",
+            "Nginx & Gunicorn",
+            "Redis",
+            "HTML & CSS",
+        ],
     },
     {
         "id": "desktop",
@@ -159,10 +176,11 @@ SKILL_CATEGORIES: list[dict[str, Any]] = [
         "accent": "lavender",
         "icon": "monitor",
         "skills": [
-            "PyQt / PySide",
-            "Custom Python GUI tools",
+            "PyQt5 / PySide",
             "Qt Widgets",
             "QTreeView & QFileSystemModel",
+            "Multithreading & Background Workers",
+            "Custom Python GUI tools",
         ],
     },
     {
@@ -170,7 +188,14 @@ SKILL_CATEGORIES: list[dict[str, Any]] = [
         "title": "Databases & Infrastructure",
         "accent": "mint",
         "icon": "box",
-        "skills": ["PostgreSQL", "MySQL", "SQL", "Docker", "Celery", "Linux & Git"],
+        "skills": [
+            "PostgreSQL",
+            "MySQL",
+            "SQL",
+            "Docker & Celery",
+            "Linux & Git",
+            "Filesystem Automation & IMAP",
+        ],
     },
     {
         "id": "vfx",
@@ -181,6 +206,7 @@ SKILL_CATEGORIES: list[dict[str, Any]] = [
             "Nuke scripting & gizmos",
             "Maya plugin maintenance",
             "Thinkbox Deadline",
+            "Production data ingestion",
             "Shot & render validation",
             "OpenEXR / OpenImageIO",
         ],
@@ -193,7 +219,7 @@ SKILL_CATEGORIES: list[dict[str, Any]] = [
         "skills": [
             "n8n workflow orchestration",
             "AI agent workflows & tool calling",
-            "Webhooks & REST API automation",
+            "Automated transfer & verification workflows",
             "Custom Python workflow automation",
             "Debugging & performance optimization",
         ],
@@ -202,13 +228,124 @@ SKILL_CATEGORIES: list[dict[str, Any]] = [
 
 PROJECT_FILTERS: list[str] = [
     "All",
+    "Data Automation",
+    "Desktop Software",
     "VFX Pipeline",
     "AI & Automation",
-    "Desktop Software",
     "Business Software",
 ]
 
 PROJECTS: list[dict[str, Any]] = [
+    {
+        "slug": "data-io-tool",
+        "title": "Data IO Tool",
+        "subtitle": "Automated Production Data Ingestion & Management System",
+        "application_type": "Desktop Application",
+        "version": "3.2.0",
+        "category": "Software Development · Data Automation · Pipeline Engineering",
+        "filter_group": "Data Automation",
+        "short_description": (
+            "A modular Python desktop application that automates production "
+            "media ingestion, image sequence scanning, structured file "
+            "transfers, data verification and database-driven operational tracking."
+        ),
+        "detailed_overview": [
+            "Data IO Tool is a production data management application designed to streamline incoming media ingestion and structured file transfers.",
+            "The application supports image sequences, movies, documents, LUTs, task-related files and 3D assets through configurable classification rules, destination path generation and background processing.",
+            "It integrates MySQL for existing production metadata and PostgreSQL for application-specific ingestion records, providing centralized operational tracking and error reporting.",
+        ],
+        "technologies": [
+            "Python",
+            "PyQt5",
+            "PostgreSQL",
+            "MySQL",
+            "SQL",
+            "Multithreading",
+            "JSON",
+            "IMAP",
+            "Linux",
+            "Filesystem Automation",
+        ],
+        "image_static_path": "portfolio/images/project-data-io-tool.jpg",
+        "image_alt": (
+            "Abstract architectural illustration representing Data IO Tool "
+            "automated production data ingestion and management"
+        ),
+        "problem_statement": (
+            "Manual ingestion of incoming production packages—spanning image "
+            "sequences, movies, LUTs, documents, task files, and 3D assets—"
+            "introduces repetitive file handling, inconsistent directory "
+            "structures, limited transfer visibility, and difficult error recovery."
+        ),
+        "solution_overview": (
+            "Engineered a modular PyQt5 desktop application powered by "
+            "JSON-driven classification rules, multithreaded background workers, "
+            "automated image corruption checks, configurable Linux permission "
+            "handling, and dual-database integration across MySQL and PostgreSQL."
+        ),
+        "my_contribution": (
+            "End-to-end software architecture, PyQt5 interface design, "
+            "multithreaded transfer and recovery engine, MySQL/PostgreSQL "
+            "integration, IMAP and protocol download workflows, and production "
+            "rollout through v3.2.0."
+        ),
+        "architecture_details": [
+            "Modular separation across Input Sources, PyQt5 Desktop Interface, Core Processing Engine, Background Workers, and Filesystem Storage.",
+            "Dual-database architecture retrieving production metadata from MySQL while persisting structured ingestion records and operational history in PostgreSQL.",
+            "Configuration-driven JSON classification and directory rule layer paired with Linux permission management, optional IMAP email triggers, and centralized logging.",
+        ],
+        "key_features": [
+            "Automated media scanning and classification",
+            "Image sequence identification",
+            "Structured destination path generation",
+            "Source and destination preview",
+            "Background file processing",
+            "Transfer progress and status monitoring",
+            "Image corruption verification",
+            "Failed and cancelled transfer recovery",
+            "Configurable filesystem permissions",
+            "MySQL production metadata integration",
+            "PostgreSQL ingestion records and history",
+            "Optional email-triggered ingestion",
+            "Configurable HTTP, HTTPS, FTP and SFTP download workflows",
+            "Centralized logging and error reporting",
+            "Production data entry",
+        ],
+        "data_flow_steps": [
+            "Select server, project and incoming package.",
+            "Scan and classify incoming files.",
+            "Generate structured destination paths.",
+            "Preview and approve transfer items.",
+            "Execute background file operations.",
+            "Perform supported verification and permission handling.",
+            "Record ingestion information and operational logs.",
+        ],
+        "technical_highlights": [
+            "Modular application architecture",
+            "Separation of concerns",
+            "Background worker processing",
+            "Multi-database integration",
+            "Configuration-driven automation",
+            "Filesystem management",
+            "Exception handling and recovery",
+            "Operational tracking",
+            "Email-based workflow automation",
+        ],
+        "business_benefits": [
+            "Reduces repetitive manual file management.",
+            "Helps maintain consistent production directory structures.",
+            "Improves transfer visibility and traceability.",
+            "Minimizes the risk of incorrect transfers.",
+            "Simplifies error recovery and troubleshooting.",
+            "Supports reliable production data management.",
+        ],
+        "results_status": (
+            "Deployed internally for studio production data ingestion and "
+            "management workflows (v3.2.0); internal infrastructure paths and "
+            "operational metrics remain confidential."
+        ),
+        "github_url": None,
+    },
     {
         "slug": "shotsnap",
         "title": "ShotSnap",
@@ -442,16 +579,18 @@ EXPERIENCE: list[dict[str, Any]] = [
         "role": "Pipeline TD",
         "organization": "Bubble Creations Digital Studios Pvt. Ltd., Pune",
         "period": "Dec 2021 – Present",
-        "domain_focus": "Python Software Engineering & VFX Pipeline Automation",
+        "domain_focus": "Python Software Engineering, Data Automation & VFX Pipeline",
         "summary": (
-            "Building Python-based Nuke automation tools, gizmos, Maya plugin "
-            "compatibility updates, automated server transfers, output validation "
-            "systems, and custom internal applications supporting VFX production."
+            "Architecting modular Python desktop applications—including Data IO "
+            "Tool for automated media ingestion—alongside Nuke automation tools, "
+            "gizmos, Maya plugin compatibility updates, output validation "
+            "systems, and custom internal software supporting VFX production."
         ),
         "highlights": [
+            "Architected and maintain Data IO Tool (v3.2.0), a modular PyQt5 desktop application automating production media ingestion, image sequence scanning, multithreaded transfers, corruption verification, and MySQL/PostgreSQL operational tracking.",
             "Build Python-based Nuke automation tools, gizmos, and custom applications supporting VFX production.",
             "Maintain Maya plugin compatibility across newer studio software versions.",
-            "Automate server transfers while preserving folder structures and file permissions.",
+            "Automate server transfers while preserving folder structures and configurable Linux file permissions.",
             "Validate output structure, frame ranges, file naming, resolution, empty or temporary files, and output integrity.",
             "Develop custom internal tools and support production teams with technical troubleshooting.",
         ],
