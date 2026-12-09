@@ -39,15 +39,16 @@ PROFILE: dict[str, Any] = {
         "engineering."
     ),
     "about_philosophy": (
-        "Developed internal software including Data IO Tool for automated "
-        "production media ingestion, ShotSnap, automated shot output validation, "
-        "attendance tracking, and vendor/client budget management—alongside "
-        "event-driven n8n and AI agent workflows—while bringing hands-on "
-        "production leadership as a former Paint Lead, Paint Supervisor, and "
-        "Prep Supervisor across major international film and television "
-        "productions. Currently serving as Pipeline TD at Bubble Creations "
-        "Digital Studios Pvt. Ltd., Pune while pursuing my Bachelor of Computer "
-        "Applications (BCA, Semester 5) at Symbiosis International University."
+        "Developed internal software including IO TOOL for production media "
+        "ingestion, transfer management, and shot metadata extraction, alongside "
+        "ShotSnap, automated shot output validation, attendance tracking, "
+        "vendor/client budget management, and event-driven n8n and AI agent "
+        "workflows—while bringing hands-on production leadership as a former "
+        "Paint Lead, Paint Supervisor, and Prep Supervisor across major "
+        "international film and television productions. Currently serving as "
+        "Pipeline TD at Bubble Creations Digital Studios Pvt. Ltd., Pune while "
+        "pursuing my Bachelor of Computer Applications (BCA, Semester 5) at "
+        "Symbiosis International University."
     ),
     "current_organization": "Bubble Creations Digital Studios Pvt. Ltd., Pune",
     "portrait_static_path": "portfolio/images/portrait.png",
@@ -237,139 +238,193 @@ PROJECT_FILTERS: list[str] = [
 
 PROJECTS: list[dict[str, Any]] = [
     {
-        "slug": "data-io-tool",
-        "title": "Data IO Tool",
-        "subtitle": "Project Ingest, Media Transfer & Shot Metadata System",
-        "application_type": "Desktop Application",
-        "version": "3.2.0",
-        "category": "Software Development · Data Automation · Pipeline Engineering",
-        "filter_group": "Data Automation",
+        "slug": "vendor-client-budget-management",
+        "title": "Vendor & Client Budget Management",
+        "category": "Business Application",
+        "filter_group": "Business Software",
         "short_description": (
-            "A modular PyQt5 desktop application for production media ingest, "
-            "structured and direct server-to-server transfers, OpenEXR/DPX "
-            "shot metadata extraction, image corruption verification, and "
-            "MySQL/PostgreSQL operational tracking."
+            "Business application for managing vendor and client information "
+            "alongside structured project budget records."
+        ),
+        "technologies": ["Python", "SQL / RDBMS", "Business Workflow Architecture"],
+        "image_static_path": "portfolio/images/project-business-suite.jpg",
+        "image_alt": "Architectural visualization representing Vendor & Client Budget Management",
+        "problem_statement": (
+            "Managing vendor details, client records, and budget allocations across "
+            "fragmented files limits visibility and increases tracking errors."
+        ),
+        "solution_overview": (
+            "Engineered a dedicated business application centralizing vendor/client "
+            "profiles and budget records into auditable management workflows."
+        ),
+        "my_contribution": (
+            "Data modeling, core Python application development, budget record "
+            "validation, and summary reporting views."
+        ),
+        "architecture_details": [
+            "Relational schema linking vendor profiles, client accounts, and budget lines.",
+            "Validation controls enforcing consistent financial record categorization.",
+            "Modular codebase engineered to evolve alongside operational growth.",
+        ],
+        "results_status": (
+            "Built to centralize internal vendor/client records and budget tracking."
+        ),
+        "github_url": None,
+    },
+    {
+        "slug": "data-io-tool",
+        "title": "IO TOOL",
+        "full_title": "IO TOOL — Production Media Ingest & Transfer Management System",
+        "subtitle": "Production Media Ingest & Transfer Management",
+        "organization": "Bubble Creations Digital Studios Pvt. Ltd.",
+        "application_type": "Python Desktop Application",
+        "category": "Desktop Application / Workflow Automation",
+        "detailed_category": (
+            "Python Software Development / Desktop Application / Production Pipeline Automation"
+        ),
+        "filter_group": "Desktop Software",
+        "short_description": (
+            "Developed a modular Python/PyQt5 desktop application for production "
+            "media ingestion, plate and task classification, structured server "
+            "transfers, shot metadata extraction and operational monitoring."
         ),
         "detailed_overview": [
-            "Data IO Tool is a production PyQt5 desktop application engineered to move incoming project media into structured studio storage and record shot metadata across three dedicated operator workspaces: Server Ingest (Plate & Task Copy), Server-to-Server Transfers (OS Mode), and Shot Metadata Entry.",
-            "It discovers mounted server projects and incoming download packages, detects and groups image sequences with pyseq, maps plate, task, and asset files through a unified path builder, previews planned source-to-destination transfers, and executes multithreaded copy operations with live progress, speed, ETA, pause/resume, retry recovery, overwrite conflict prompts, image corruption checks, and role-specific filesystem permissions.",
-            "For shot metadata management, the application extracts OpenEXR header attributes (resolution, pixel aspect ratio, compression) and DPX metadata, merges existing shot and task records from MySQL, exports metadata YAML and tabular CSV files, and persists shot records and ingest activity to PostgreSQL—with optional IMAP email-triggered package downloads over HTTP, FTP, and SFTP.",
+            "IO TOOL is a modular PyQt5 desktop application designed to manage production media ingestion, plate and task transfers, shot metadata extraction and server-to-server file operations.",
+            "The application discovers incoming production download packages, scans and classifies media, generates destination paths, previews transfer operations and copies selected files into structured project storage.",
+            "It also provides progress monitoring, supported image corruption checks, filesystem permission handling, shot metadata collection, optional database integration and configurable email-triggered ingestion.",
         ],
         "technologies": [
             "Python",
             "PyQt5",
-            "PostgreSQL",
+            "Python background worker threads",
             "MySQL",
+            "PostgreSQL",
             "SQL",
-            "Multithreading",
-            "OpenEXR / Imath",
+            "JSON",
+            "YAML",
+            "IMAP",
+            "OpenEXR",
+            "Imath",
             "pyseq",
             "Pillow",
             "pydpx_meta",
             "Paramiko",
-            "YAML / JSON / CSV",
-            "IMAP",
             "Linux",
             "Filesystem Automation",
         ],
         "image_static_path": "portfolio/images/project-data-io-tool.jpg",
         "image_alt": (
-            "Abstract architectural illustration representing Data IO Tool "
-            "automated production media ingest, copy workers, and shot metadata"
+            "Illustrative workflow visualization representing IO TOOL production "
+            "media ingest, plate and task classification, server transfers, and "
+            "shot metadata extraction"
         ),
         "problem_statement": (
-            "Moving incoming production packages—spanning plate image sequences, "
-            "task files, 3D assets, LUTs, and shot metadata—across studio servers "
-            "manually introduces inconsistent folder layouts, missed file "
-            "corruption, permission mismatches, limited transfer visibility, "
-            "and disconnected metadata spreadsheets."
+            "Managing incoming VFX production packages across studio servers "
+            "involves variable directory conventions, grouped image sequences, "
+            "distinct plate/task/asset permissions, overwrite decisions, and "
+            "shot metadata extraction that are error-prone when handled manually."
         ),
         "solution_overview": (
-            "Engineered a modular PyQt5 desktop application combining three "
-            "operator workspaces, pyseq sequence grouping, a unified destination "
-            "path builder, four dedicated multithreaded copy workers, OpenEXR/DPX "
-            "metadata parsing, YAML/CSV export pipelines, optional IMAP/Paramiko "
-            "remote package downloads, and MySQL/PostgreSQL integration."
+            "IO TOOL combines project and package discovery, media scanning, "
+            "destination path planning, preview-based transfer selection, "
+            "background copy processing, and shot metadata handling inside a "
+            "unified PyQt5 desktop interface."
         ),
         "my_contribution": (
-            "End-to-end software architecture, PyQt5 three-workspace UI, sequence "
-            "discovery and unified path builder, multithreaded plate/task/"
-            "structured/direct copy workers, OpenEXR/DPX metadata parsing, "
-            "MySQL & PostgreSQL persistence layers, IMAP/SFTP automation, and "
-            "production maintenance through v3.2.0."
+            "Designed and developed IO TOOL across its three PyQt5 operational "
+            "areas (DATA IO To SERVER, OS Transfer, Candid Entry), core scanning "
+            "and path planning modules, background copy workers, EXR metadata "
+            "parsing, optional MySQL/PostgreSQL repositories, and optional IMAP "
+            "download workflows."
         ),
         "architecture_details": [
-            "Clean separation of concerns across the three-workspace PyQt5 UI (Server Ingest, OS Transfers, Shot Metadata Entry), path discovery & unified path planning, dedicated background workers, metadata parsers, and dual-database repositories.",
-            "Dedicated multithreaded workers isolating Plate Copy, Task Copy, Structured Project Copy, Direct Copy, and optional remote Download jobs—keeping the UI responsive with pause/resume, status filtering, speed/ETA telemetry, and cancelled-row retry.",
-            "Dual relational database integration reading existing shot and task records from MySQL while persisting shot metadata and ingest activity in PostgreSQL, backed by external JSON/rule configurations and environment-variable secret handling.",
+            "Separates the PyQt5 UI (DATA IO To SERVER, OS Transfer, Candid Entry) from scanning and path planning (scan_info, unified_path_builder, plate_preview_builder) and background worker threads.",
+            "Isolates transfer execution into dedicated workers (plate_copy_worker, task_copy_worker, structured_copy_worker, direct_copy_worker) to keep the desktop UI responsive during long transfers.",
+            "Keeps MySQL read access, PostgreSQL ingest/history storage, and IMAP email-triggered downloads optional and configuration-driven so core local transfers remain independent.",
         ],
-        "workspaces": [
+        "application_modules": [
             {
-                "name": "Server Ingest (Plate & Task Copy)",
-                "role": "Primary Media Ingestion",
-                "summary": "Discovers mounted server projects and incoming packages, groups plate image sequences, maps task and asset structures via the unified path builder, previews transfers, checks supported images for corruption, and applies separate plate, task, and asset permissions.",
+                "name": "DATA IO To SERVER",
+                "subtitle": "Plate & Task Ingest",
+                "points": [
+                    "Discovers available source servers and production projects.",
+                    "Finds incoming packages under project DOWNLOAD folders.",
+                    "Scans plate, task and asset candidates.",
+                    "Generates source/destination transfer previews.",
+                    "Supports plate and task copy operations.",
+                    "Applies relevant filesystem permissions after copying.",
+                ],
             },
             {
-                "name": "Server-to-Server Transfers (OS Mode)",
-                "role": "Structured & Direct Copy",
-                "summary": "Supports both structured project transfers (mapping files into recognized project layouts under a destination root) and direct paired source-to-destination copies with live progress, conflict prompts, and error reporting.",
+                "name": "OS — Server-to-Server Transfer",
+                "subtitle": "Structured & Direct Copy",
+                "points": [
+                    "Supports structured project transfers.",
+                    "Supports direct source-to-destination transfers.",
+                    "Uses project layout rules when mapping structured transfers.",
+                    "Reports progress, transfer errors and file conflicts.",
+                ],
             },
             {
-                "name": "Shot Metadata & Candid Entry",
-                "role": "EXR/DPX Parsing & Exports",
-                "summary": "Collects shot details from plate folders, reads OpenEXR headers (resolution, pixel aspect ratio, compression) and DPX metadata, merges existing MySQL shot/task info, writes PostgreSQL ingest history, and exports metadata YAML and CSV reports.",
+                "name": "Candid Entry — Shot Metadata",
+                "subtitle": "EXR Metadata & Exports",
+                "points": [
+                    "Collects shot information from plate folders.",
+                    "Extracts supported EXR header metadata.",
+                    "Reads metadata such as resolution, pixel aspect ratio and compression.",
+                    "Supports YAML metadata output and CSV table exports.",
+                    "Can combine available MySQL shot/task information with extracted media metadata.",
+                    "Can record shot and ingestion information in PostgreSQL when configured.",
+                ],
             },
         ],
-        "key_features": [
-            "Three operator workspaces: Server Ingest, OS Transfers, and Shot Metadata Entry",
-            "Mounted server, project, and incoming package discovery",
-            "Image sequence detection and preview grouping via pyseq",
-            "Unified path builder classifying plates, tasks, LUTs, documents, and 3D assets",
-            "Grouped source-to-destination preview table with Select All / Deselect All",
-            "Live status filtering (All, Pending, Copying, Copied, Failed, Skipped, Cancelled)",
-            "Dedicated multithreaded Plate Copy, Task Copy, Structured Copy, and Direct Copy workers",
-            "Overall & per-item progress, transfer speed, and ETA monitoring",
-            "Pause / Resume controls and Retry Cancelled transfer recovery",
-            "Supported image corruption verification during plate ingestion",
-            "Explicit existing-file overwrite prompts and separate plate, task, and asset permissions",
-            "OpenEXR header metadata extraction (resolution, pixel aspect ratio, compression) & DPX metadata",
-            "MySQL shot/task metadata merge with YAML metadata and CSV table exports",
-            "PostgreSQL shot records, ingestion activity, and operational history",
-            "Optional IMAP email-triggered ingest with HTTP, HTTPS, FTP, and SFTP (Paramiko) download worker",
+        "ingest_workflow_steps": [
+            "Select Source Server",
+            "Select Project",
+            "Select DOWNLOAD Package",
+            "Scan Media",
+            "Generate Destination Mapping",
+            "Preview Transfer Plan",
+            "Select Files",
+            "Execute Plate or Task Copy",
+            "Monitor Progress",
+            "Verify Supported Media",
+            "Apply Permissions",
+            "Record Available Metadata / Logs",
         ],
-        "data_flow_steps": [
-            "Select mounted source server, project, and incoming package (or choose OS Transfer mode).",
-            "Scan plate sequences, task files, and assets using pyseq and configurable classification rules.",
-            "Build unified destination paths and populate the grouped source/destination preview table.",
-            "Review paths, filter/select pending rows, and resolve any existing-file conflict prompts.",
-            "Execute multithreaded Plate Copy, Task Copy, Structured Copy, or Direct Copy with speed, ETA, and pause/resume.",
-            "Run supported image corruption checks, retry cancelled rows if needed, and apply role-specific permissions.",
-            "Parse OpenEXR/DPX shot metadata, merge MySQL production records, export YAML/CSV, and write history to PostgreSQL.",
+        "transfer_processing": [
+            "Background copy workers keep long-running operations separate from the main UI.",
+            "Plate sequences are grouped in the transfer preview.",
+            "The interface displays progress, transfer speed and estimated completion time.",
+            "Supported plate-copy operations provide pause/resume and retries of cancelled items.",
+            "Existing-file conflicts can prompt the operator for overwrite decisions.",
+            "Supported image formats are checked for corruption.",
+            "Plate and task permissions are handled according to applicable rules.",
+            "Transfers may result in Pending, Copying, Copied, Failed, Skipped or Cancelled statuses.",
         ],
-        "technical_highlights": [
-            "Modular PyQt5 desktop architecture with clean separation of UI, planning, workers, metadata, and persistence",
-            "Multi-worker background concurrency (Plate, Task, Structured, Direct, and Download workers)",
-            "Dual-database repository design (MySQL metadata reads + PostgreSQL ingest writes)",
-            "Media header inspection using OpenEXR/Imath, pyseq, Pillow, and pydpx_meta",
-            "Configuration-driven file-type lists, naming rules, and environment-variable secret loading",
-            "Post-transfer Linux filesystem permission governance separated by plate, task, and asset scope",
-            "Resilient transfer lifecycle with pause/resume, conflict resolution, and cancelled-row recovery",
-            "Structured YAML metadata generation and CSV operational exports",
-            "Optional IMAP mailbox polling paired with Paramiko SFTP/FTP/HTTP download automation",
+        "media_classification": [
+            "Scans incoming production packages.",
+            "Identifies supported media and file types.",
+            "Groups image sequences.",
+            "Classifies plate, task and asset content.",
+            "Builds destination paths from project conventions.",
+            "Organizes source/destination pairs into preview rows.",
+            "Uses configurable file-type lists and naming patterns.",
         ],
-        "business_benefits": [
-            "Eliminates repetitive manual media sorting and project folder creation.",
-            "Enforces consistent studio directory structures and role-specific access permissions.",
-            "Gives operators clear pre-copy visibility, status filtering, speed/ETA metrics, and conflict control.",
-            "Catches corrupted image frames early and simplifies recovery from paused or cancelled transfers.",
-            "Unifies EXR/DPX technical metadata with MySQL production records and PostgreSQL audit history.",
-            "Supports optional hands-free email-triggered package retrieval and structured ingestion.",
+        "engineering_challenges": [
+            "Keeping the PyQt interface responsive during long file transfers.",
+            "Handling variable production folder layouts and file classifications.",
+            "Managing file conflicts and permission requirements.",
+            "Reading media metadata and validating supported image formats.",
+            "Separating UI, transfer workers, core path logic and database access.",
+            "Making optional integrations configurable without requiring them for core operations.",
+            "Providing useful progress tracking and error reporting to operators.",
         ],
         "results_status": (
-            "Deployed internally for studio production media ingest, "
-            "server-to-server transfers, and shot metadata tracking (v3.2.0); "
-            "internal studio mount names, paths, and proprietary source code "
-            "remain confidential."
+            "Internal production desktop application developed for Bubble "
+            "Creations Digital Studios Pvt. Ltd. Internal network addresses, "
+            "credentials, studio-specific paths, private repositories, and "
+            "client production media remain confidential."
         ),
         "github_url": None,
     },
@@ -448,43 +503,6 @@ PROJECTS: list[dict[str, Any]] = [
         "github_url": None,
     },
     {
-        "slug": "shot-output-validation-tool",
-        "title": "Shot Output Validation Tool",
-        "category": "Pipeline Automation",
-        "filter_group": "VFX Pipeline",
-        "short_description": (
-            "Automated validation tool checking output structure, file naming, "
-            "frame ranges, resolution, zero-byte files, empty folders, temporary "
-            "files, and file integrity."
-        ),
-        "technologies": ["Python", "Output Validation", "Pipeline Scripting", "QA Automation"],
-        "image_static_path": "portfolio/images/project-shot-validation.jpg",
-        "image_alt": "Architectural visualization representing Shot Output Validation Tool",
-        "problem_statement": (
-            "Manual pre-delivery checks across VFX deliverables are slow and risk "
-            "missing naming mismatches, broken frame ranges, zero-byte frames, "
-            "empty folders, or stray temporary files."
-        ),
-        "solution_overview": (
-            "Built an automated Python output validation suite inspecting delivery "
-            "directory structures, naming conventions, frame sequence continuity, "
-            "resolutions, zero-byte files, empty folders, and temporary artifacts."
-        ),
-        "my_contribution": (
-            "Validation rule engineering, automated filesystem and sequence "
-            "inspection logic, diagnostic reporting, and production team support."
-        ),
-        "architecture_details": [
-            "Dedicated check modules covering output structure, naming, frame ranges, and resolution.",
-            "Automated file integrity sweep catching zero-byte files, empty folders, and temp artifacts.",
-            "Integrated with automated server transfers preserving folder trees and permissions.",
-        ],
-        "results_status": (
-            "Actively used in studio production pipelines to verify delivery integrity before handoff."
-        ),
-        "github_url": None,
-    },
-    {
         "slug": "attendance-management-application",
         "title": "Attendance Management Application",
         "category": "Business Software",
@@ -519,36 +537,39 @@ PROJECTS: list[dict[str, Any]] = [
         "github_url": None,
     },
     {
-        "slug": "vendor-client-budget-management",
-        "title": "Vendor & Client Budget Management",
-        "category": "Business Application",
-        "filter_group": "Business Software",
+        "slug": "shot-output-validation-tool",
+        "title": "Shot Output Validation Tool",
+        "category": "Pipeline Automation",
+        "filter_group": "VFX Pipeline",
         "short_description": (
-            "Business application for managing vendor and client information "
-            "alongside structured project budget records."
+            "Automated validation tool checking output structure, file naming, "
+            "frame ranges, resolution, zero-byte files, empty folders, temporary "
+            "files, and file integrity."
         ),
-        "technologies": ["Python", "SQL / RDBMS", "Business Workflow Architecture"],
-        "image_static_path": "portfolio/images/project-business-suite.jpg",
-        "image_alt": "Architectural visualization representing Vendor & Client Budget Management",
+        "technologies": ["Python", "Output Validation", "Pipeline Scripting", "QA Automation"],
+        "image_static_path": "portfolio/images/project-shot-validation.jpg",
+        "image_alt": "Architectural visualization representing Shot Output Validation Tool",
         "problem_statement": (
-            "Managing vendor details, client records, and budget allocations across "
-            "fragmented files limits visibility and increases tracking errors."
+            "Manual pre-delivery checks across VFX deliverables are slow and risk "
+            "missing naming mismatches, broken frame ranges, zero-byte frames, "
+            "empty folders, or stray temporary files."
         ),
         "solution_overview": (
-            "Engineered a dedicated business application centralizing vendor/client "
-            "profiles and budget records into auditable management workflows."
+            "Built an automated Python output validation suite inspecting delivery "
+            "directory structures, naming conventions, frame sequence continuity, "
+            "resolutions, zero-byte files, empty folders, and temporary artifacts."
         ),
         "my_contribution": (
-            "Data modeling, core Python application development, budget record "
-            "validation, and summary reporting views."
+            "Validation rule engineering, automated filesystem and sequence "
+            "inspection logic, diagnostic reporting, and production team support."
         ),
         "architecture_details": [
-            "Relational schema linking vendor profiles, client accounts, and budget lines.",
-            "Validation controls enforcing consistent financial record categorization.",
-            "Modular codebase engineered to evolve alongside operational growth.",
+            "Dedicated check modules covering output structure, naming, frame ranges, and resolution.",
+            "Automated file integrity sweep catching zero-byte files, empty folders, and temp artifacts.",
+            "Integrated with automated server transfers preserving folder trees and permissions.",
         ],
         "results_status": (
-            "Built to centralize internal vendor/client records and budget tracking."
+            "Actively used in studio production pipelines to verify delivery integrity before handoff."
         ),
         "github_url": None,
     },
@@ -608,13 +629,13 @@ EXPERIENCE: list[dict[str, Any]] = [
         "period": "Dec 2021 – Present",
         "domain_focus": "Python Software Engineering, Data Automation & VFX Pipeline",
         "summary": (
-            "Architecting modular Python desktop applications—including Data IO "
-            "Tool for automated media ingestion—alongside Nuke automation tools, "
-            "gizmos, Maya plugin compatibility updates, output validation "
-            "systems, and custom internal software supporting VFX production."
+            "Developing modular Python/PyQt5 desktop applications including IO "
+            "TOOL (production media ingest, server transfers, and shot metadata "
+            "extraction), Nuke automation tools, Maya plugin updates, and "
+            "output validation pipelines."
         ),
         "highlights": [
-            "Architected and maintain Data IO Tool v3.2.0 (PyQt5, MySQL, PostgreSQL, OpenEXR/Imath, pyseq, Paramiko, multithreading) across Server Ingest, OS Transfers, and Shot Metadata Entry—automating plate/task/server copies, corruption verification, role-based permissions, EXR/DPX metadata parsing, and YAML/CSV exports.",
+            "Developed IO TOOL, a modular Python/PyQt5 desktop application for production media ingestion (DATA IO To SERVER), structured and direct server-to-server transfers (OS Transfer), shot metadata extraction (Candid Entry with OpenEXR/Imath, YAML/CSV exports), background worker threads, optional MySQL/PostgreSQL integration, and configurable IMAP downloads.",
             "Build Python-based Nuke automation tools, gizmos, and custom applications supporting VFX production.",
             "Maintain Maya plugin compatibility across newer studio software versions.",
             "Automate server transfers while preserving folder structures and configurable Linux file permissions.",

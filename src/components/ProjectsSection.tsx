@@ -12,11 +12,11 @@ interface ProjectsSectionProps {
 
 const FILTER_OPTIONS: ProjectFilterCategory[] = [
   'All',
-  'Data Automation',
   'Desktop Software',
+  'Data Automation',
   'VFX Pipeline',
-  'AI & Automation',
   'Business Software',
+  'AI & Automation',
 ];
 
 function matchesFilter(
@@ -30,13 +30,7 @@ function matchesFilter(
   return project.filterGroup === filter;
 }
 
-function ProjectCardVisual({
-  project,
-  featured = false,
-}: {
-  project: ProjectItem;
-  featured?: boolean;
-}) {
+function ProjectCardVisual({ project }: { project: ProjectItem }) {
   const [failed, setFailed] = useState(false);
 
   const variantTint =
@@ -49,13 +43,7 @@ function ProjectCardVisual({
           : 'from-[#0B1020]/80 via-[#0B1020]/20 to-transparent light:from-surface/30 light:via-transparent';
 
   return (
-    <div
-      className={`relative w-full overflow-hidden bg-canvas-secondary ${
-        featured
-          ? 'aspect-[16/10] lg:aspect-auto lg:h-full lg:min-h-[300px]'
-          : 'aspect-[16/10]'
-      }`}
-    >
+    <div className="relative aspect-[16/10] w-full overflow-hidden bg-canvas-secondary">
       {!failed ? (
         <img
           src={project.imageSrc}
@@ -112,13 +100,13 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
               id="projects-heading"
               className="mt-3 font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl"
             >
-              Selected Software, Data Automation &amp; Pipeline Work
+              Selected Software, Desktop &amp; Pipeline Work
             </h2>
             <p className="mt-4 text-base text-ink-muted">
-              Production data ingestion systems, desktop PyQt5 applications,
-              n8n &amp; AI agent workflows, VFX pipeline tools, and internal
-              business software engineered for reliability and clarity. Select
-              any project to inspect its architecture and engineering details.
+              Production media ingest desktop software (IO TOOL), internal
+              business applications, VFX pipeline utilities, automated output
+              validators, and n8n &amp; AI agent workflows. Select any project
+              to view its architecture and engineering details.
             </p>
           </div>
 
@@ -160,21 +148,19 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
           </div>
         </div>
 
-        {/* Project Cards Grid */}
+        {/* Project Cards Grid (Balanced 2-3-2 editorial grid in 'All' view) */}
         <div className="mt-14 grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-6">
           {filteredProjects.map((project, index) => {
-            const isFeaturedSpotlight =
-              activeFilter === 'All' &&
-              index === 0 &&
-              filteredProjects.length === 7;
-
-            const colSpanClass = isFeaturedSpotlight
-              ? 'md:col-span-2 lg:col-span-6'
-              : filteredProjects.length >= 3
-                ? 'lg:col-span-2'
-                : filteredProjects.length === 2
+            const colSpanClass =
+              activeFilter === 'All' && filteredProjects.length === 7
+                ? index < 2 || index >= 5
                   ? 'lg:col-span-3'
-                  : 'md:col-span-2 lg:col-span-4';
+                  : 'lg:col-span-2'
+                : filteredProjects.length >= 3
+                  ? 'lg:col-span-2'
+                  : filteredProjects.length === 2
+                    ? 'lg:col-span-3'
+                    : 'md:col-span-2 lg:col-span-4';
 
             const accentHover =
               project.accent === 'cyan'
@@ -194,6 +180,9 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
                     ? 'from-accent-mint/20'
                     : 'from-accent-blue/20';
 
+            const displayTechnologies =
+              project.cardTechnologies ?? project.technologies;
+
             return (
               <article
                 key={project.slug}
@@ -206,52 +195,19 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
                 <button
                   type="button"
                   onClick={() => onSelectProject(project)}
-                  className={`relative z-10 h-full w-full text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-cyan focus-visible:ring-inset ${
-                    isFeaturedSpotlight
-                      ? 'grid grid-cols-1 lg:grid-cols-12'
-                      : 'flex flex-col'
-                  }`}
+                  className="relative z-10 flex h-full w-full flex-col text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-cyan focus-visible:ring-inset"
                 >
-                  <div className={isFeaturedSpotlight ? 'lg:col-span-5' : ''}>
-                    <ProjectCardVisual
-                      project={project}
-                      featured={isFeaturedSpotlight}
-                    />
-                  </div>
+                  <ProjectCardVisual project={project} />
 
-                  <div
-                    className={`flex flex-1 flex-col justify-between ${
-                      isFeaturedSpotlight
-                        ? 'p-7 sm:p-8 lg:col-span-7 lg:p-10'
-                        : 'p-7'
-                    }`}
-                  >
+                  <div className="flex flex-1 flex-col justify-between p-7">
                     <div>
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <p className="font-mono text-xs text-accent-blue">
-                          {project.category}
-                        </p>
-                        {(project.applicationType || project.version) && (
-                          <p className="font-mono text-xs text-accent-lavender tabular-nums">
-                            {[
-                              project.applicationType,
-                              project.version ? `v${project.version}` : null,
-                            ]
-                              .filter(Boolean)
-                              .join(' · ')}
-                          </p>
-                        )}
-                      </div>
+                      <p className="font-mono text-xs text-accent-blue">
+                        {project.category}
+                      </p>
 
                       <div className="mt-2.5 flex items-start justify-between gap-4">
                         <div>
-                          <h3
-                            className={`font-display font-semibold text-ink transition-colors group-hover:text-accent-cyan ${
-                              isFeaturedSpotlight
-                                ? 'text-2xl sm:text-3xl'
-                                : 'text-xl'
-                            }`}
-                          >
+                          <h3 className="font-display text-xl font-semibold text-ink transition-colors group-hover:text-accent-cyan sm:text-2xl">
                             {project.title}
                           </h3>
                           {project.subtitle && (
@@ -266,31 +222,18 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
                         />
                       </div>
 
-                      <p
-                        className={`mt-3 leading-relaxed text-ink-muted ${
-                          isFeaturedSpotlight ? 'text-sm sm:text-base' : 'text-sm'
-                        }`}
-                      >
+                      <p className="mt-3 text-sm leading-relaxed text-ink-muted">
                         {project.shortDescription}
                       </p>
-
-                      {isFeaturedSpotlight && project.technicalHighlights && (
-                        <p className="mt-4 font-mono text-xs text-accent-mint/95">
-                          3 Workspaces · Plate / Task / OS Workers · OpenEXR &amp;
-                          DPX Metadata · MySQL &amp; PostgreSQL
-                        </p>
-                      )}
                     </div>
 
                     {/* Clean unboxed technology stack separated by typographic dots */}
                     <div className="mt-6 border-t border-edge/10 pt-4">
                       <p className="font-mono text-xs text-ink-muted/90">
-                        {project.technologies.join(' · ')}
+                        {displayTechnologies.join(' · ')}
                       </p>
                       <span className="mt-3 inline-flex items-center gap-1.5 text-xs font-medium text-accent-cyan">
-                        {project.hasArchitectureDiagram
-                          ? 'Inspect architecture & case study'
-                          : 'Inspect case study'}
+                        {project.cardCtaLabel ?? 'Inspect case study'}
                       </span>
                     </div>
                   </div>

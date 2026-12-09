@@ -3,99 +3,100 @@ import {
   Cpu,
   Database,
   FileCode2,
-  FolderInput,
+  FileSpreadsheet,
   HardDrive,
   Layers,
   Mail,
   Monitor,
   ScrollText,
-  ShieldCheck,
 } from 'lucide-react';
 
-const CORE_PIPELINE_STAGES = [
-  {
-    id: 'input-sources',
-    step: '01',
-    title: 'Input Sources',
-    detail:
-      'Mounted server project packages, custom transfer paths, and optional HTTP/HTTPS/FTP/SFTP (Paramiko) downloads triggered via IMAP.',
-    icon: FolderInput,
-    accent: 'cyan' as const,
-  },
+interface ArchitectureLayer {
+  id: string;
+  step: string;
+  title: string;
+  accent: 'cyan' | 'blue' | 'lavender' | 'mint';
+  icon: typeof Monitor;
+  submodules?: string[];
+  description?: string;
+}
+
+const LOGICAL_LAYERS: ArchitectureLayer[] = [
   {
     id: 'pyqt5-ui',
-    step: '02',
-    title: 'PyQt5 Desktop Interface (3 Workspaces)',
-    detail:
-      'Server Ingest (Plate & Task Copy), OS Server-to-Server Transfers, and Shot Metadata Entry with grouped preview, status filters, pause/resume, and speed/ETA.',
+    step: '01',
+    title: 'PyQt5 Application UI',
+    accent: 'cyan',
     icon: Monitor,
-    accent: 'blue' as const,
+    submodules: ['DATA IO To SERVER', 'OS Transfer', 'Candid Entry'],
   },
   {
-    id: 'core-engine',
-    step: '03',
-    title: 'Core Discovery, Planning & Metadata Engine',
-    detail:
-      'Sequence detection (pyseq), unified path builder, plate preview builder, and OpenEXR/Imath & DPX header metadata parsing.',
+    id: 'core-planning',
+    step: '02',
+    title: 'Core Scanning and Path Planning',
+    accent: 'blue',
     icon: Cpu,
-    accent: 'lavender' as const,
+    submodules: [
+      'scan_info',
+      'unified_path_builder',
+      'plate_preview_builder',
+    ],
   },
   {
-    id: 'background-workers',
-    step: '04',
-    title: 'Dedicated Multithreaded Workers',
-    detail:
-      'Isolated Plate Copy, Task Copy, Structured Copy, Direct Copy, and Download workers with image corruption checks and cancelled-row retry.',
+    id: 'transfer-workers',
+    step: '03',
+    title: 'Transfer Workers',
+    accent: 'lavender',
     icon: Layers,
-    accent: 'mint' as const,
+    submodules: [
+      'plate_copy_worker',
+      'task_copy_worker',
+      'structured_copy_worker',
+      'direct_copy_worker',
+    ],
   },
   {
-    id: 'filesystem-storage',
-    step: '05',
-    title: 'Filesystem Storage & Exports',
-    detail:
-      'Project shot, task, and asset storage with role-specific post-copy permissions plus YAML metadata files and CSV table exports.',
+    id: 'filesystem-ops',
+    step: '04',
+    title:
+      'Filesystem Operations, Progress Reporting, Permissions and Supported Media Validation',
+    accent: 'mint',
     icon: HardDrive,
-    accent: 'cyan' as const,
+    description:
+      'Copies selected files into structured storage, reports progress/speed/ETA, checks supported image formats for corruption, and applies applicable plate/task permissions.',
   },
 ];
 
-const SUPPORTING_COMPONENTS = [
+const SUPPORTING_INTEGRATIONS = [
   {
-    title: 'MySQL Repository',
-    role: 'Reads existing production shot & task metadata for EXR merge',
+    title: 'EXR metadata parsing',
+    role: 'Reads supported OpenEXR/Imath header fields (resolution, pixel aspect ratio, compression) and supports YAML/CSV output.',
+    icon: FileSpreadsheet,
+    accent: 'cyan' as const,
+  },
+  {
+    title: 'Optional MySQL repository',
+    role: 'Optional read access for existing production shot and task information.',
     icon: Database,
     accent: 'blue' as const,
   },
   {
-    title: 'PostgreSQL Repository',
-    role: 'Persists shot records, ingest activity & operational history',
+    title: 'Optional PostgreSQL repository',
+    role: 'Optional storage for ingestion records, shot information, and operational history.',
     icon: Database,
-    accent: 'cyan' as const,
+    accent: 'mint' as const,
   },
   {
-    title: 'IMAP Watcher & Protocol Downloader',
-    role: 'Optional mailbox polling + HTTP/FTP/SFTP (Paramiko) retrieval',
+    title: 'Optional IMAP watcher and download worker',
+    role: 'Configurable mailbox polling and HTTP, FTP, SFTP, or command-based package retrieval.',
     icon: Mail,
     accent: 'lavender' as const,
   },
   {
-    title: 'Configuration & Secrets Layer',
-    role: 'JSON/rule file-type lists, naming patterns & env-var secrets',
-    icon: FileCode2,
-    accent: 'mint' as const,
-  },
-  {
-    title: 'Permission Governance',
-    role: 'Separate post-copy plate, task & asset access permissions',
-    icon: ShieldCheck,
-    accent: 'cyan' as const,
-  },
-  {
-    title: 'Centralized Logging & Conflict Control',
-    role: 'Operational logs, overwrite conflict prompts & error diagnostics',
+    title: 'Configuration and application logs',
+    role: 'Configurable file-type lists, naming patterns, environment-backed settings, and operational logs.',
     icon: ScrollText,
-    accent: 'lavender' as const,
+    accent: 'cyan' as const,
   },
 ];
 
@@ -104,60 +105,65 @@ const ACCENT_MAP = {
     border: 'border-accent-cyan/30',
     iconBg: 'bg-accent-cyan/12 text-accent-cyan',
     step: 'text-accent-cyan',
+    branch: 'border-accent-cyan/25 text-ink/90',
   },
   blue: {
     border: 'border-accent-blue/30',
     iconBg: 'bg-accent-blue/12 text-accent-blue',
     step: 'text-accent-blue',
+    branch: 'border-accent-blue/25 text-ink/90',
   },
   lavender: {
     border: 'border-accent-lavender/30',
     iconBg: 'bg-accent-lavender/12 text-accent-lavender',
     step: 'text-accent-lavender',
+    branch: 'border-accent-lavender/25 text-ink/90',
   },
   mint: {
     border: 'border-accent-mint/30',
     iconBg: 'bg-accent-mint/12 text-accent-mint',
     step: 'text-accent-mint',
+    branch: 'border-accent-mint/25 text-ink/90',
   },
 };
 
 export function DataIoArchitectureDiagram() {
   return (
     <div
-      aria-label="Data IO Tool logical system architecture diagram"
+      aria-label="IO TOOL logical application architecture diagram"
       className="rounded-2xl border border-edge/14 bg-canvas/70 light:bg-canvas-secondary/65 p-5 sm:p-6"
     >
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-edge/10 pb-4">
         <div>
           <p className="font-mono text-[11px] tracking-wide text-accent-cyan">
-            Logical System Architecture · v3.2.0
+            IO TOOL — Logical Application Architecture
           </p>
           <p className="mt-0.5 text-xs text-ink-muted">
-            Three-workspace PyQt5 desktop pipeline connecting sequence discovery,
-            dedicated copy workers, OpenEXR/DPX metadata parsing, and dual
-            relational databases.
+            Logical separation of UI modules, scanning and path planning,
+            background transfer workers, filesystem handling, and optional
+            supporting integrations.
           </p>
         </div>
-        <span className="font-mono text-[11px] text-ink-muted">
-          5 Pipeline Layers · 6 Supporting Services
+        <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-ink-muted">
+          <FileCode2 className="h-3.5 w-3.5 text-accent-blue" aria-hidden="true" />
+          <span>4 Core Layers · 5 Supporting Integrations</span>
         </span>
       </div>
 
       <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
-        {/* Left/Primary Vertical Processing Spine */}
+        {/* Core Logical Layers Spine */}
         <div className="lg:col-span-7">
           <p className="mb-3 font-mono text-[11px] text-ink-muted">
-            Primary Execution Flow
+            Core Application Layers
           </p>
           <ol className="space-y-2">
-            {CORE_PIPELINE_STAGES.map((stage, idx) => {
-              const Icon = stage.icon;
-              const style = ACCENT_MAP[stage.accent];
-              const isLast = idx === CORE_PIPELINE_STAGES.length - 1;
+            {LOGICAL_LAYERS.map((layer, idx) => {
+              const Icon = layer.icon;
+              const style = ACCENT_MAP[layer.accent];
+              const isLast = idx === LOGICAL_LAYERS.length - 1;
 
               return (
-                <li key={stage.id} className="flex flex-col items-center">
+                <li key={layer.id} className="flex flex-col items-center">
                   <div
                     className={`w-full rounded-xl border ${style.border} bg-surface/85 light:bg-surface p-4 transition-colors duration-200 hover:border-edge/35 light:shadow-xs`}
                   >
@@ -168,19 +174,47 @@ export function DataIoArchitectureDiagram() {
                         <Icon className="h-4 w-4" aria-hidden="true" />
                       </div>
                       <div className="min-w-0 flex-1">
-                        <div className="flex items-center justify-between gap-2">
+                        <div className="flex items-start justify-between gap-2">
                           <h4 className="font-display text-sm font-semibold text-ink">
-                            {stage.title}
+                            {layer.title}
                           </h4>
                           <span
                             className={`font-mono text-[11px] tabular-nums ${style.step}`}
                           >
-                            {stage.step}
+                            {layer.step}
                           </span>
                         </div>
-                        <p className="mt-1 text-xs leading-relaxed text-ink-muted">
-                          {stage.detail}
-                        </p>
+
+                        {layer.submodules && (
+                          <ul className="mt-2.5 grid grid-cols-1 gap-1.5 sm:grid-cols-2">
+                            {layer.submodules.map((sub, subIdx) => {
+                              const branchGlyph =
+                                subIdx === layer.submodules!.length - 1
+                                  ? '└─'
+                                  : '├─';
+                              return (
+                                <li
+                                  key={sub}
+                                  className={`flex items-center gap-2 rounded-md border ${style.branch} bg-canvas/50 light:bg-canvas-secondary/65 px-2.5 py-1.5 font-mono text-[11px]`}
+                                >
+                                  <span
+                                    aria-hidden="true"
+                                    className="text-ink-muted/70"
+                                  >
+                                    {branchGlyph}
+                                  </span>
+                                  <span className="truncate">{sub}</span>
+                                </li>
+                              );
+                            })}
+                          </ul>
+                        )}
+
+                        {layer.description && (
+                          <p className="mt-1.5 text-xs leading-relaxed text-ink-muted">
+                            {layer.description}
+                          </p>
+                        )}
                       </div>
                     </div>
                   </div>
@@ -222,11 +256,11 @@ export function DataIoArchitectureDiagram() {
           </ol>
         </div>
 
-        {/* Connector & Supporting Services Column */}
+        {/* Supporting Integrations Column */}
         <div className="lg:col-span-5">
           <div className="mb-3 flex items-center justify-between">
             <p className="font-mono text-[11px] text-ink-muted">
-              Supporting Infrastructure &amp; Services
+              Supporting Integrations
             </p>
             <ArrowDown
               className="h-3.5 w-3.5 text-ink-muted lg:hidden"
@@ -267,7 +301,7 @@ export function DataIoArchitectureDiagram() {
             </div>
 
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-1">
-              {SUPPORTING_COMPONENTS.map((comp) => {
+              {SUPPORTING_INTEGRATIONS.map((comp) => {
                 const Icon = comp.icon;
                 const style = ACCENT_MAP[comp.accent];
                 return (
@@ -295,6 +329,12 @@ export function DataIoArchitectureDiagram() {
           </div>
         </div>
       </div>
+
+      <p className="mt-4 border-t border-edge/10 pt-3 font-mono text-[11px] text-ink-muted/85">
+        Note: Logical component structure — modules operate according to the
+        active workflow and local configuration rather than strictly executing
+        in sequence on every operation.
+      </p>
     </div>
   );
 }
