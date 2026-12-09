@@ -18,43 +18,43 @@ const CORE_PIPELINE_STAGES = [
     step: '01',
     title: 'Input Sources',
     detail:
-      'Incoming media packages, image sequences, movies, LUTs, documents, 3D assets, and configurable HTTP/HTTPS/FTP/SFTP downloads.',
+      'Mounted server project packages, custom transfer paths, and optional HTTP/HTTPS/FTP/SFTP (Paramiko) downloads triggered via IMAP.',
     icon: FolderInput,
     accent: 'cyan' as const,
   },
   {
     id: 'pyqt5-ui',
     step: '02',
-    title: 'PyQt5 Desktop Interface',
+    title: 'PyQt5 Desktop Interface (3 Workspaces)',
     detail:
-      'Server & project selection, source-to-destination transfer preview, interactive approval, and live progress monitoring.',
+      'Server Ingest (Plate & Task Copy), OS Server-to-Server Transfers, and Shot Metadata Entry with grouped preview, status filters, pause/resume, and speed/ETA.',
     icon: Monitor,
     accent: 'blue' as const,
   },
   {
     id: 'core-engine',
     step: '03',
-    title: 'Core Processing Engine',
+    title: 'Core Discovery, Planning & Metadata Engine',
     detail:
-      'Automated media scanning, image sequence identification, rule-based classification, and structured destination path generation.',
+      'Sequence detection (pyseq), unified path builder, plate preview builder, and OpenEXR/Imath & DPX header metadata parsing.',
     icon: Cpu,
     accent: 'lavender' as const,
   },
   {
     id: 'background-workers',
     step: '04',
-    title: 'Background Workers',
+    title: 'Dedicated Multithreaded Workers',
     detail:
-      'Multithreaded file operations, image corruption verification, and resilient recovery for failed or cancelled transfers.',
+      'Isolated Plate Copy, Task Copy, Structured Copy, Direct Copy, and Download workers with image corruption checks and cancelled-row retry.',
     icon: Layers,
     accent: 'mint' as const,
   },
   {
     id: 'filesystem-storage',
     step: '05',
-    title: 'Filesystem Storage',
+    title: 'Filesystem Storage & Exports',
     detail:
-      'Consistent production directory trees with automated permission enforcement and traceable ingestion completion.',
+      'Project shot, task, and asset storage with role-specific post-copy permissions plus YAML metadata files and CSV table exports.',
     icon: HardDrive,
     accent: 'cyan' as const,
   },
@@ -62,38 +62,38 @@ const CORE_PIPELINE_STAGES = [
 
 const SUPPORTING_COMPONENTS = [
   {
-    title: 'MySQL',
-    role: 'Production metadata retrieval',
+    title: 'MySQL Repository',
+    role: 'Reads existing production shot & task metadata for EXR merge',
     icon: Database,
     accent: 'blue' as const,
   },
   {
-    title: 'PostgreSQL',
-    role: 'Ingestion records and history',
+    title: 'PostgreSQL Repository',
+    role: 'Persists shot records, ingest activity & operational history',
     icon: Database,
     accent: 'cyan' as const,
   },
   {
-    title: 'IMAP',
-    role: 'Optional email-triggered ingestion',
+    title: 'IMAP Watcher & Protocol Downloader',
+    role: 'Optional mailbox polling + HTTP/FTP/SFTP (Paramiko) retrieval',
     icon: Mail,
     accent: 'lavender' as const,
   },
   {
-    title: 'Configuration Layer',
-    role: 'JSON classification and directory rules',
+    title: 'Configuration & Secrets Layer',
+    role: 'JSON/rule file-type lists, naming patterns & env-var secrets',
     icon: FileCode2,
     accent: 'mint' as const,
   },
   {
-    title: 'Permission Management',
-    role: 'Configurable Linux filesystem permissions',
+    title: 'Permission Governance',
+    role: 'Separate post-copy plate, task & asset access permissions',
     icon: ShieldCheck,
     accent: 'cyan' as const,
   },
   {
-    title: 'Centralized Logging & Error Handling',
-    role: 'Operational diagnostics and transfer recovery',
+    title: 'Centralized Logging & Conflict Control',
+    role: 'Operational logs, overwrite conflict prompts & error diagnostics',
     icon: ScrollText,
     accent: 'lavender' as const,
   },
@@ -131,15 +131,16 @@ export function DataIoArchitectureDiagram() {
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-edge/10 pb-4">
         <div>
           <p className="font-mono text-[11px] tracking-wide text-accent-cyan">
-            Logical System Architecture
+            Logical System Architecture · v3.2.0
           </p>
           <p className="mt-0.5 text-xs text-ink-muted">
-            Modular desktop pipeline connecting ingestion workers, dual relational
-            databases, and automated storage governance.
+            Three-workspace PyQt5 desktop pipeline connecting sequence discovery,
+            dedicated copy workers, OpenEXR/DPX metadata parsing, and dual
+            relational databases.
           </p>
         </div>
         <span className="font-mono text-[11px] text-ink-muted">
-          Core Pipeline · 6 Supporting Services
+          5 Pipeline Layers · 6 Supporting Services
         </span>
       </div>
 

@@ -6,7 +6,9 @@ import {
   Cpu,
   ExternalLink,
   Layers,
+  LayoutGrid,
   Lock,
+  SlidersHorizontal,
   TrendingUp,
   Workflow,
   X,
@@ -172,6 +174,39 @@ export function ProjectDetailModal({
             </section>
           )}
 
+          {/* Optional Core Application Workspaces */}
+          {project.workspaces && project.workspaces.length > 0 && (
+            <section className="mt-8">
+              <div className="flex items-center gap-2">
+                <LayoutGrid
+                  className="h-4 w-4 text-accent-blue"
+                  aria-hidden="true"
+                />
+                <h3 className="font-mono text-xs text-accent-blue">
+                  Core Application Workspaces ({project.workspaces.length})
+                </h3>
+              </div>
+              <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-3">
+                {project.workspaces.map((ws, index) => (
+                  <div
+                    key={ws.name}
+                    className="rounded-xl border border-edge/12 bg-surface/75 light:bg-canvas-secondary/70 p-5"
+                  >
+                    <p className="font-mono text-[11px] text-accent-cyan tabular-nums">
+                      0{index + 1} · {ws.role}
+                    </p>
+                    <h4 className="mt-1.5 font-display text-base font-semibold text-ink">
+                      {ws.name}
+                    </h4>
+                    <p className="mt-2 text-xs leading-relaxed text-ink-muted sm:text-sm">
+                      {ws.summary}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
+
           {/* Case Study Structured Breakdown */}
           <div className="mt-10 grid grid-cols-1 gap-8 border-t border-edge/12 pt-8 md:grid-cols-2">
             <section>
@@ -266,6 +301,37 @@ export function ProjectDetailModal({
                   </li>
                 ))}
               </ol>
+
+              {/* Optional Operator Preview & Transfer Controls */}
+              {project.operatorControls &&
+                project.operatorControls.length > 0 && (
+                  <div className="mt-6 rounded-2xl border border-edge/12 bg-surface/65 light:bg-canvas-secondary/65 p-5 sm:p-6">
+                    <div className="flex items-center gap-2">
+                      <SlidersHorizontal
+                        className="h-4 w-4 text-accent-lavender"
+                        aria-hidden="true"
+                      />
+                      <h4 className="font-mono text-xs text-accent-lavender">
+                        Preview &amp; Operator Status Controls
+                      </h4>
+                    </div>
+                    <dl className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                      {project.operatorControls.map((item) => (
+                        <div
+                          key={item.control}
+                          className="rounded-lg border border-edge/10 bg-canvas/55 light:bg-surface p-3.5"
+                        >
+                          <dt className="font-mono text-xs font-medium text-ink">
+                            {item.control}
+                          </dt>
+                          <dd className="mt-1 text-xs leading-relaxed text-ink-muted">
+                            {item.purpose}
+                          </dd>
+                        </div>
+                      ))}
+                    </dl>
+                  </div>
+                )}
             </section>
           )}
 

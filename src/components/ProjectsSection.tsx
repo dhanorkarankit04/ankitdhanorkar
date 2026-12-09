@@ -276,8 +276,8 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
 
                       {isFeaturedSpotlight && project.technicalHighlights && (
                         <p className="mt-4 font-mono text-xs text-accent-mint/95">
-                          Architecture · Multithreaded Workers · MySQL &amp;
-                          PostgreSQL · Recovery &amp; Verification
+                          3 Workspaces · Plate / Task / OS Workers · OpenEXR &amp;
+                          DPX Metadata · MySQL &amp; PostgreSQL
                         </p>
                       )}
                     </div>
