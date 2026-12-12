@@ -87,12 +87,12 @@ export function CertificatePreviewModal({
           </button>
         </div>
 
-        {/* Embedded Certificate Viewer (PDF or Image) */}
+        {/* Embedded Certificate Viewer (Image preview or PDF) */}
         <div className="flex-1 overflow-y-auto p-4 sm:p-6">
           <div className="overflow-hidden rounded-xl border border-edge/15 bg-white">
-            {isImage ? (
+            {isImage || certificate.previewImageUrl ? (
               <img
-                src={certificate.fileUrl}
+                src={certificate.previewImageUrl ?? certificate.fileUrl}
                 alt={`${certificate.title} Certificate`}
                 referrerPolicy="no-referrer"
                 className="mx-auto max-h-[64vh] w-full object-contain bg-[#111827]"
@@ -108,15 +108,42 @@ export function CertificatePreviewModal({
 
           <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
             <div className="font-mono text-xs text-ink-muted">
-              <p>{certificate.credentialType}</p>
-              {certificate.credentialId && (
+              <p>
+                {certificate.credentialType}
+                {certificate.expiresDate
+                  ? ` · Expires ${certificate.expiresDate}`
+                  : ''}
+              </p>
+              {(certificate.credentialId ||
+                certificate.certificationNumber) && (
                 <p className="mt-0.5 text-[11px] text-accent-cyan">
-                  Credential ID: {certificate.credentialId}
+                  {[
+                    certificate.credentialId
+                      ? `Credential ID: ${certificate.credentialId}`
+                      : null,
+                    certificate.certificationNumber
+                      ? `Cert #: ${certificate.certificationNumber}`
+                      : null,
+                  ]
+                    .filter(Boolean)
+                    .join(' · ')}
                 </p>
               )}
             </div>
 
             <div className="flex flex-wrap items-center gap-3">
+              {certificate.verifyUrl && (
+                <a
+                  href={certificate.verifyUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-[40px] items-center gap-2 rounded-lg border border-accent-blue/35 bg-accent-blue/10 px-4 py-2 text-xs font-medium text-accent-blue transition-colors hover:border-accent-blue/60 hover:bg-accent-blue/15"
+                >
+                  <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>Verify Online</span>
+                </a>
+              )}
+
               <a
                 href={certificate.fileUrl}
                 target="_blank"

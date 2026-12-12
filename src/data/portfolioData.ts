@@ -145,11 +145,15 @@ export interface CertificateItem {
   credentialType: string;
   issuer: string;
   issuedDate: string;
+  expiresDate?: string;
   duration?: string;
   credentialId?: string;
+  certificationNumber?: string;
+  verifyUrl?: string;
   accent: 'cyan' | 'lavender' | 'blue' | 'mint';
   highlights: string[];
   fileUrl: string;
+  previewImageUrl?: string;
   fileType: 'pdf' | 'image';
   downloadFileName: string;
 }
@@ -864,6 +868,33 @@ export const BCA_COURSEWORK: CourseworkGroup[] = [
 ];
 
 export const CERTIFICATES: CertificateItem[] = [
+  {
+    id: 'microsoft-fabric-analytics-engineer-associate',
+    title: 'Microsoft Certified: Fabric Analytics Engineer Associate',
+    credentialType: 'Microsoft Certified · Associate · Online Verifiable',
+    issuer: 'Microsoft (Microsoft Learn)',
+    issuedDate: 'December 12, 2026',
+    expiresDate: 'December 13, 2027',
+    credentialId: 'FB04FEA08D0FAC0D',
+    certificationNumber: 'CXF6CB-AB2E52',
+    verifyUrl:
+      'https://learn.microsoft.com/en-us/users/ankitdhanorkar-4946/credentials/certification/fabric-analytics-engineer-associate',
+    accent: 'blue',
+    highlights: [
+      'Successfully passed all requirements for Microsoft Certified: Fabric Analytics Engineer Associate.',
+      'Credential ID: FB04FEA08D0FAC0D · Certification number: CXF6CB-AB2E52.',
+      'Online verifiable official Microsoft credential valid through December 13, 2027.',
+    ],
+    fileUrl: assetUrl(
+      'assets/aistudio/Credentials_-_ankitdhanorkar-4946___Microsoft_Learn_09ce6884.pdf'
+    ),
+    previewImageUrl: assetUrl(
+      'assets/aistudio/Credentials_-_ankitdhanorkar-4946___Microsoft_Learn_bfa717e7.jpg'
+    ),
+    fileType: 'pdf',
+    downloadFileName:
+      'Ankit_Dhanorkar_Microsoft_Fabric_Analytics_Engineer_Associate.pdf',
+  },
   {
     id: 'symbiosis-generative-ai-architectures',
     title:

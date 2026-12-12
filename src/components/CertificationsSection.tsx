@@ -1,4 +1,4 @@
-import { Award, Download, Eye } from 'lucide-react';
+import { Award, Download, ExternalLink, Eye } from 'lucide-react';
 import { CERTIFICATES, type CertificateItem } from '../data/portfolioData';
 
 interface CertificationsSectionProps {
@@ -69,26 +69,28 @@ export function CertificationsSection({
               id="certifications-heading"
               className="mt-3 font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl"
             >
-              Verified AI &amp; Technology Credentials
+              Verified Data Analytics, AI &amp; Technology Credentials
             </h2>
           </div>
           <p className="max-w-md text-sm leading-relaxed text-ink-muted">
-            Completed certifications in Generative AI architectures, data-driven
-            AI decision-making, prompt engineering, voice AI agents, and AI
-            product development—each available for direct inspection.
+            Completed certifications spanning Microsoft Fabric analytics
+            engineering, Generative AI architectures, data-driven decision-making,
+            prompt engineering, and voice AI—each available for direct inspection.
           </p>
         </div>
 
-        {/* Balanced 2 + 3 architectural grid on large screens */}
+        {/* Balanced architectural grid on large screens */}
         <div className="mt-14 grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-6">
           {CERTIFICATES.map((cert, idx) => {
             const accent = ACCENT_STYLES[cert.accent];
             const colSpanClass =
-              CERTIFICATES.length === 5
-                ? idx < 2
-                  ? 'lg:col-span-3'
-                  : 'lg:col-span-2'
-                : 'lg:col-span-3';
+              CERTIFICATES.length === 6
+                ? 'lg:col-span-2'
+                : CERTIFICATES.length === 5
+                  ? idx < 2
+                    ? 'lg:col-span-3'
+                    : 'lg:col-span-2'
+                  : 'lg:col-span-3';
 
             return (
               <article
@@ -110,6 +112,11 @@ export function CertificationsSection({
                     </div>
                     <div className="text-right font-mono text-xs tabular-nums">
                       <p className={accent.dateText}>Issued {cert.issuedDate}</p>
+                      {cert.expiresDate && (
+                        <p className="mt-0.5 text-[11px] text-ink-muted">
+                          Expires {cert.expiresDate}
+                        </p>
+                      )}
                       {cert.duration && (
                         <p className="mt-0.5 text-[11px] text-ink-muted">
                           {cert.duration}
@@ -130,9 +137,18 @@ export function CertificationsSection({
                     {cert.issuer}
                   </p>
 
-                  {cert.credentialId && (
+                  {(cert.credentialId || cert.certificationNumber) && (
                     <p className="mt-2 font-mono text-[11px] text-ink-muted break-all">
-                      Credential ID: {cert.credentialId}
+                      {[
+                        cert.credentialId
+                          ? `Credential ID: ${cert.credentialId}`
+                          : null,
+                        cert.certificationNumber
+                          ? `Cert #: ${cert.certificationNumber}`
+                          : null,
+                      ]
+                        .filter(Boolean)
+                        .join(' · ')}
                     </p>
                   )}
 
@@ -152,20 +168,20 @@ export function CertificationsSection({
                   </ul>
                 </div>
 
-                <div className="relative mt-6 flex flex-wrap items-center gap-3 border-t border-edge/10 pt-5">
+                <div className="relative mt-6 flex flex-wrap items-center gap-2.5 border-t border-edge/10 pt-5">
                   <button
                     type="button"
                     onClick={() => onPreviewCertificate(cert)}
-                    className="inline-flex min-h-[40px] items-center justify-center gap-2 rounded-lg border border-edge/20 bg-canvas/70 light:bg-canvas-secondary px-4 py-2 text-xs font-semibold text-ink transition-colors hover:border-accent-cyan/50 hover:text-accent-cyan"
+                    className="inline-flex min-h-[40px] items-center justify-center gap-2 rounded-lg border border-edge/20 bg-canvas/70 light:bg-canvas-secondary px-3.5 py-2 text-xs font-semibold text-ink transition-colors hover:border-accent-cyan/50 hover:text-accent-cyan"
                   >
                     <Eye className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>Preview Certificate</span>
+                    <span>Preview</span>
                   </button>
 
                   <a
                     href={cert.fileUrl}
                     download={cert.downloadFileName}
-                    className="inline-flex min-h-[40px] items-center justify-center gap-2 rounded-lg border border-edge/15 bg-transparent px-4 py-2 text-xs font-medium text-ink-muted transition-colors hover:border-edge/35 hover:text-ink"
+                    className="inline-flex min-h-[40px] items-center justify-center gap-2 rounded-lg border border-edge/15 bg-transparent px-3.5 py-2 text-xs font-medium text-ink-muted transition-colors hover:border-edge/35 hover:text-ink"
                   >
                     <Download className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>
@@ -174,6 +190,18 @@ export function CertificationsSection({
                         : 'Download PDF'}
                     </span>
                   </a>
+
+                  {cert.verifyUrl && (
+                    <a
+                      href={cert.verifyUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-lg border border-accent-blue/30 bg-accent-blue/10 px-3.5 py-2 text-xs font-medium text-accent-blue transition-colors hover:border-accent-blue/60 hover:bg-accent-blue/15"
+                    >
+                      <span>Verify</span>
+                      <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                    </a>
+                  )}
                 </div>
               </article>
             );

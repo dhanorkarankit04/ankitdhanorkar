@@ -810,6 +810,22 @@ BCA_COURSEWORK: list[dict[str, Any]] = [
 
 CERTIFICATES: list[dict[str, Any]] = [
     {
+        "id": "microsoft-fabric-analytics-engineer-associate",
+        "title": "Microsoft Certified: Fabric Analytics Engineer Associate",
+        "credential_type": "Microsoft Certified · Associate · Online Verifiable",
+        "issuer": "Microsoft (Microsoft Learn)",
+        "issued_date": "December 12, 2026",
+        "duration": "Expires Dec 13, 2027 · Credential ID: FB04FEA08D0FAC0D · Cert #: CXF6CB-AB2E52",
+        "verify_url": "https://learn.microsoft.com/en-us/users/ankitdhanorkar-4946/credentials/certification/fabric-analytics-engineer-associate",
+        "highlights": [
+            "Successfully passed all requirements for Microsoft Certified: Fabric Analytics Engineer Associate.",
+            "Credential ID: FB04FEA08D0FAC0D · Certification number: CXF6CB-AB2E52.",
+            "Online verifiable official Microsoft credential valid through December 13, 2027.",
+        ],
+        "pdf_static_path": "portfolio/assets/Ankit_Dhanorkar_Microsoft_Fabric_Analytics_Engineer_Associate.pdf",
+        "download_filename": "Ankit_Dhanorkar_Microsoft_Fabric_Analytics_Engineer_Associate.pdf",
+    },
+    {
         "id": "symbiosis-generative-ai-architectures",
         "title": (
             "Generative AI Architectures and Prompt Engineering for "
